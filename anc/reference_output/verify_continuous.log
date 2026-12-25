@@ -1,0 +1,13 @@
+certificate continuous_t_4_141.json: t = 4/141, degrees 17 and 17
+  (I1)-(I4) identities hold exactly
+  (P1) G >= 0 (139 subintervals), delta >= 0 (38 subintervals)
+  (P2) G - K_rho >= 0 on [0, 1/20] (1 subintervals)
+  (P3) 8 matrices K_n >= 0; Y >= 0 with rank 1
+  (P4) both blocks with a linear component are >= 0 with one-dimensional kernel
+certificate continuous_t_22_705.json: t = 22/705, degrees 29 and 23
+  (I1)-(I4) identities hold exactly
+  (P1) G >= 0 (178 subintervals), delta >= 0 (58 subintervals)
+  (P2) G - K_rho >= 0 on [0, 1/20] (1 subintervals)
+  (P3) 11 matrices K_n >= 0; Y >= 0 with rank 2
+  (P4) both blocks with a linear component are >= 0 with one-dimensional kernel
+ACCEPTED: certificates verified for t = 4/141, 22/705

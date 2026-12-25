@@ -1,0 +1,853 @@
+\pdfsuppressptexinfo=-1
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Dodecagonal quasicrystals are exact ground states of a two-wavelength Landau theory},pdfauthor={Xulei Sun}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Cx}{\mathbb{C}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\Lat}{\Z[\zeta]}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\Abs}[1]{\bigl\lvert #1\bigr\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\conj}[1]{\overline{#1}}
+\newcommand{\prog}[1]{\texttt{#1}}
+\setlist[enumerate]{leftmargin=2.2em,itemsep=2pt}
+\setlist[itemize]{leftmargin=2.2em,itemsep=2pt}
+
+\title[Dodecagonal ground states]{Dodecagonal quasicrystals are exact ground states\\ of a two-wavelength Landau theory}
+\author{Xulei Sun}
+\address{Yale University}
+\email{xulei.sun@yale.edu}
+\date{December 2026}
+
+\begin{document}
+
+\begin{abstract}
+Lifshitz and Petrich introduced a Landau free energy with two preferred wavenumbers, $1$ and $q=2\cos(\pi/12)$, as a minimal model of quasiperiodic order. We study its ground states among all translation invariant fields, periodic, quasiperiodic or random. In the limit of sharp wavelength selection, where the Fourier transform of the order parameter is supported on the circles $\abs{k}=1$ and $\abs{k}=q$, we prove that for $-128/1269<\eps/\alpha^2\le-80/1269$ the ground states are exactly the dodecagonal quasicrystals, with their rotations, translations and phason shifts. At $\eps/\alpha^2=-128/1269$ they coexist with the uniform state, and below this value the uniform state is the only ground state. When wavenumbers off the two circles carry a large finite penalty $C$, no periodic field with periods up to a constant times $C^{1/10}$ is a ground state, and ground states approach dodecagonal quasicrystals locally as $C\to\infty$. We also determine the complete phase diagram of the model with one wavenumber: uniform, hexagonal and striped states. The proofs combine an inequality between different sets of resonant wave vectors with sum-of-squares certificates, which are verified in exact and interval arithmetic by programs distributed with the paper.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The question}
+Quasicrystals were discovered in a rapidly cooled metallic alloy \cite{SBGC} and have since been found in soft matter: in dendritic liquid crystals \cite{Zeng}, in star polymers \cite{Hayashida} and in binary nanoparticle superlattices \cite{Talapin}. It is natural to ask whether a quasicrystal can be a ground state of its free energy, rather than a structure held in place by entropy or kinetics. For soft matter the standard minimal models are Landau theories with two length scales. Mermin and Troian \cite{MT} studied such theories, and Lifshitz and Petrich \cite{LP} proposed the model considered here. In these models the stability of a quasicrystal has been decided by comparing the free energies of a list of candidate structures \cite{LP,BDL,SBL,JTZS,SAKR}. Such a comparison cannot exclude that a structure outside the list has lower energy. In this paper the comparison is with all fields.
+
+\subsection{The model}
+Let $q=2\cos(\pi/12)=(\sqrt6+\sqrt2)/2$ and $L=(\Delta+1)(\Delta+q^2)$ on $\R^2$. The Lifshitz--Petrich free energy per unit area of a real field $\psi$ is the spatial average
+\[
+F[\psi]=\Bigl\langle \frac c2 (L\psi)^2-\frac\eps2\psi^2-\frac\alpha3\psi^3+\frac14\psi^4\Bigr\rangle ,
+\]
+with $c>0$ and $\alpha\ne0$. Setting $\psi=(4\alpha/3)\varphi$ gives $F[\psi]=(64\alpha^4/81)\,E_{r,C}(\varphi)$, where
+\begin{equation}\label{eq:model}
+E_{r,C}(\varphi)=\E\bigl[C(L\varphi)^2+r\varphi^2-\varphi^3+\varphi^4\bigr],\qquad r=-\frac{9\eps}{8\alpha^2},\quad C=\frac{9c}{8\alpha^2}.
+\end{equation}
+Here $\E$ is the average over the field: the spatial average of a periodic or almost periodic function, or the expectation of a stationary random field. The first term penalizes wavenumbers different from $1$ and $q$. In the limit of sharp wavelength selection, $C\to\infty$, the field satisfies $L\varphi=0$, so its Fourier transform is supported on the two circles $\abs{k}=1$ and $\abs k=q$, and the energy is
+\begin{equation}\label{eq:sharp}
+E_r(\varphi)=\E\bigl[r\varphi^2-\varphi^3+\varphi^4\bigr].
+\end{equation}
+Lifshitz and Petrich used this limit to draw their phase diagram \cite{LP}. Since $C=9c/(8\alpha^2)$, it is approached both for large $c$ and, at fixed $c$, for small $\alpha$ with $\eps/\alpha^2$ fixed.
+
+The minimization runs over all stationary random fields with $\E\varphi^4<\infty$ (Section~\ref{sec:fields}). This class contains the periodic, quasiperiodic and almost periodic functions, averaged over their translates.
+
+\subsection{Dodecagonal quasicrystals}
+Identify $\R^2$ with $\Cx$, let $\zeta=e^{i\pi/6}$, and let
+\[
+D=\{\zeta^j,\ \zeta^j(1+\zeta):0\le j<12\}.
+\]
+These are twelve vectors of length $1$ and twelve vectors of length $\abs{1+\zeta}=q$ (Figure~\ref{fig:dodec}). For $\theta\in\R$ and a group homomorphism $\lambda\colon\Lat\to\R/2\pi\Z$ put
+\begin{equation}\label{eq:Psi}
+\Psi_{\theta,\lambda}(x)=\sum_{d\in D}\cos\bigl(e^{i\theta}d\cdot x+\lambda(d)\bigr).
+\end{equation}
+Since $\Lat\cong\Z^4$, the function $\lambda$ consists of four phases; they describe the two translations and the two phason shifts. We call $t\,\Psi_{\theta,\lambda}$ a dodecagonal quasicrystal of amplitude $t$. For $10/141\le r\le 16/141$ let $t=t(r)\in[4/141,5/141]$ be the larger root of $r=12t-282t^2$, and set
+\[
+e(r)=t^3(96-3384\,t).
+\]
+This is the energy $E_r(t\Psi_{\theta,\lambda})$. It is negative for $r<16/141$ and vanishes at $r=16/141$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/dodecagonal.pdf}
+\caption{Left: the field $\Psi_{0,0}$ of \eqref{eq:Psi}, dark where it is large; the bar has length $2\pi$. Right: the $24$ wave vectors in $D$ and one of the resonant triads that lower the energy, two short vectors adding up to a long one.}
+\label{fig:dodec}
+\end{figure}
+
+\subsection{Results}
+The first theorem concerns the sharp limit \eqref{eq:sharp}.
+
+\begin{theorem}\label{thm:main}
+Consider $E_r$ on the stationary fields with $L\varphi=0$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $10/141\le r<16/141$, the minimum of $E_r$ is $e(r)<0$. The ergodic minimizers are exactly the dodecagonal quasicrystals $t(r)\Psi_{\theta,\lambda}$ with fixed $\theta$ and uniformly distributed $\lambda$.
+\item If $r=16/141$, the minimum is $0$, and the ergodic minimizers are $\varphi=0$ and the dodecagonal quasicrystals of amplitude $4/141$.
+\item If $r>16/141$, the only minimizer is $\varphi=0$.
+\end{enumerate}
+\end{theorem}
+
+By \eqref{eq:model} the three cases are $-128/1269<\eps/\alpha^2\le-80/1269$, $\eps/\alpha^2=-128/1269$ and $\eps/\alpha^2<-128/1269$. A minimizer that is not ergodic is a mixture of ergodic ones. In particular, an almost periodic function with $L\varphi=0$ attains the minimal mean energy in case \textup{(a)} exactly if it is one of the functions $t(r)\Psi_{\theta,\lambda}$.
+
+The second theorem concerns a finite penalty. All constants denoted by $K$ are independent of the field and of $C$.
+
+\begin{theorem}\label{thm:finite}
+Let $10/141\le r<16/141$ and $C>0$. The energy $E_{r,C}$ attains its minimum over stationary fields.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item There is a constant $K$, independent of $r$ and $C$, with the following property. Let $\varphi$ be periodic, with a period lattice generated by two vectors of length at most $\ell\ge1$. If $C\ge K\ell^{10}/e(r)^2$, then $E_{r,C}(\varphi)>e(r)\ge\min E_{r,C}$. So $\varphi$ is not a ground state.
+\item As $C\to\infty$, $\min E_{r,C}\to e(r)$. If $E_{r,C}(\varphi_C)-\min E_{r,C}\to0$, then for every radius $R$ and every $\eta>0$,
+\[
+\PP\Bigl(\inf_{\theta,\lambda}\norm{\varphi_C-t(r)\Psi_{\theta,\lambda}}_{L^2(B_R)}>\eta\Bigr)\to0 .
+\]
+\item There is an explicit positive function $e_1$ with $\min E_{r,C}\le e(r)-e_1(t(r))/C+K/C^2$. If $352/3525\le r$ and $\abs\varphi\le M$, then $E_{r,C}(\varphi)\ge e(r)-K_M/C$.
+\item Fix $M\ge1$, let $C$ be large, and let $r_c(C)$ be the supremum of those $r$ for which the infimum of $E_{r,C}$ over the fields with $\abs\varphi\le M$ is negative. Then
+\[
+\frac{16}{141}+\frac{a_1}{C}-\frac{K_M}{C^2}\le r_c(C)\le\frac{16}{141}+\frac{K_M}{C},\qquad a_1\approx 0.005037 .
+\]
+For $r$ between $16/141-1/1000$ and $16/141+a_1/(2C)$ the mean square $\E\varphi^2$ of near minimizers stays above a positive constant, while for $r>16/141+K_M/C$ the only minimizer is $0$.
+\end{enumerate}
+\end{theorem}
+
+Here $[352/3525,16/141]$ is the range of $12t-282t^2$ for $t\in[4/141,22/705]$; it contains $[1/10,16/141]$. In the original parameters parts \textup{(a)} and \textup{(b)} read as follows.
+
+\begin{corollary}\label{cor:LP}
+Fix $c>0$ and $\mu\in(-128/1269,-80/1269]$, and let $\eps=\mu\alpha^2$. There is a constant $\kappa_0>0$ such that for all sufficiently small $\alpha\ne0$ no periodic field with periods at most $\kappa_0\abs\alpha^{-1/5}$ is a ground state of $F$. As $\alpha\to0$, ground states of $F$ divided by $4\alpha/3$ approach, in the sense of Theorem~\ref{thm:finite}\textup{(b)}, the dodecagonal quasicrystals of amplitude $t(-9\mu/8)$.
+\end{corollary}
+
+For comparison we give the phase diagram of the model with a single wavenumber, $(\Delta+1)\varphi=0$, where it is complete (Figure~\ref{fig:phases}).
+
+\Needspace{13\baselineskip}
+\begin{theorem}\label{thm:one}
+Minimize $E_r$ over the stationary fields with $(\Delta+1)\varphi=0$. Up to translations and rotations the ground states are as follows.
+\begin{center}\upshape
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}ll@{}}
+\toprule
+range of $r$ & ground states\\
+\midrule
+$r>1/15$ & $\varphi=0$\\
+$r=1/15$ & $0$ and hexagons with $t=1/15$\\
+$-(21+9\sqrt6)/20<r<1/15$ & hexagons with $t=\bigl(1+\sqrt{1-40r/3}\bigr)/20$\\
+$r=-(21+9\sqrt6)/20$ & hexagons with $t=(4+\sqrt6)/20$ and stripes\\
+$r<-(21+9\sqrt6)/20$ & stripes $2\sqrt{-r/6}\,\cos x_1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here the hexagons are $2t\sum_{j=0}^2\cos(\omega^j\cdot x)$ with $\omega=e^{2\pi i/3}$.
+\end{theorem}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/phase_diagrams.pdf}
+\caption{Ground states in the sharp limit (not to scale).}
+\label{fig:phases}
+\end{figure}
+
+
+\subsection{Ideas of the proofs}
+Only wave vectors that add up to zero contribute to $\E\varphi^3$ and $\E\varphi^4$. With all wave vectors on two circles this is very restrictive. A triangle of such vectors has angles that are multiples of $\pi/12$, so it lies in a single rotated copy $e^{i\theta}D$ of $D$, which we call a \emph{star}. If we split a field into its parts on different stars, $\varphi=\sum_\theta\varphi_\theta$, the quadratic and cubic terms split exactly. Only the quartic term couples different stars.
+\begin{enumerate}
+\item Inside one star the problem has finitely many variables, the $12$ complex amplitudes. We write $E_r-e(r)$ as a sum of squares of polynomials in the amplitudes, with exact rational coefficients. Such an expression is visibly nonnegative.
+\item Between stars we prove
+\[
+\E\varphi^4\ge\sum_\theta\E\varphi_\theta^4+\frac{17}{20}\Bigl((\E\varphi^2)^2-\sum_\theta(\E\varphi_\theta^2)^2\Bigr).
+\]
+So quartic interaction between different stars costs energy. This is again a sum of squares, organized by the sum $s=k+l$ of pairs of wave vectors: a given $s$ has at most four such decompositions.
+\item An elementary argument then shows that for $10/141\le r<16/141$ a minimizer lives on one star.
+\end{enumerate}
+For a finite penalty we construct a second certificate which does not separate stars and remains valid for wave vectors near the circles. It allows the part of the field far from the circles to be removed at a cost of order $1/C$. The statement about periodic fields uses a different, elementary argument: near the circles the wave vectors of a field with small periods form disjoint approximate triads, and this limits how much the cubic term can lower the energy.
+
+\subsection{Earlier work}
+Quasiperiodic ground states are known for interactions designed for this purpose: particle models in the plane and lattice gases whose interactions encode matching rules \cite{Radin,Miekisz}. For Landau type field theories, rigorous results include the construction \cite{IR} and the existence \cite{BIS} of quasipattern solutions of the Swift--Hohenberg equation, which are stationary points with no statement on minimality; sufficient conditions for global minimality obtained from lower bounds on the energy, applied to uniform and lamellar states \cite{SCN}; and computer assisted proofs of stationary points and local minimizers of the phase field crystal energy \cite{MCL}, a model introduced in \cite{Elder}. For discrete Swift--Hohenberg energies on lattices, exact rational sum-of-squares certificates for lower bounds on the energy density are given in the recent preprint \cite{Su}. The numerical phase diagrams of the Lifshitz--Petrich and related models include \cite{LP,JTZS,SBL,SAKR,WSJ}. We are not aware of an earlier proof that a quasicrystal is a ground state of a Landau type field theory. The hexagonal phase in Theorem~\ref{thm:one} is a global version of the Landau theory argument that a cubic term favours triangles of wave vectors \cite{Landau,AM,Brazovskii}.
+
+\subsection{What is verified by computer}
+The programs use integer, rational and algebraic arithmetic, and Arb interval arithmetic \cite{Arb}. The numerical optimization used to find the certificates plays no role in any proof. Table~\ref{tab:computer} lists the dependencies; the programs are described in Section~\ref{sec:computer}.
+
+\begin{table}[h]
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.33\textwidth}@{}}
+\toprule
+statement & computer verified part & program\\
+\midrule
+Theorem~\ref{thm:main} & certificates of Theorems~\ref{thm:between} and~\ref{thm:star} & \prog{verify\_star\_interaction}, \prog{verify\_single\_star}, \prog{verify\_constants}\\
+Theorem~\ref{thm:finite}\textup{(a)} & enumeration of planes (Lemma~\ref{lem:planes}) & \prog{verify\_finite\_penalty}\\
+Theorem~\ref{thm:finite}\textup{(b)} & through Theorem~\ref{thm:main} & \\
+Theorem~\ref{thm:finite}\textup{(c), (d)} and Theorem~\ref{thm:cont} & continuous certificates; the function $e_1$ & \prog{verify\_continuous}, \prog{verify\_finite\_penalty}\\
+Theorems~\ref{thm:onestar2} and~\ref{thm:hessian} & single-star and continuous certificates; rank and gap lemmas & \prog{verify\_single\_star}, \prog{verify\_continuous}, \prog{verify\_finite\_penalty}\\
+Theorem~\ref{thm:one} & none & \\
+\bottomrule
+\end{tabular}
+\caption{Computer verified ingredients. All other steps are written proofs.}
+\label{tab:computer}
+\end{table}
+
+\section{Fields, stars and rigidity}\label{sec:fields}
+
+\subsection{Stationary fields}
+Let $(\Omega,\PP)$ be a probability space with a measurable, measure preserving action $(T_x)_{x\in\R^2}$ of the translations, and let $f\in L^4(\Omega)$ be real. The \emph{field} is $\varphi(x)=f(T_x\omega)$, and $m_j=\E f^j$ is the mean of $\varphi^j$. A periodic function is obtained with $\Omega$ a torus of periods, a quasiperiodic function with a torus $\Omega$ and a linear flow, and an almost periodic function with its hull. The operators $U_xf=f\circ T_x$ are unitary on $L^2(\Omega)$ and isometries of $L^4(\Omega)$. By the spectral theorem $U_x=\int_{\R^2}e^{ik\cdot x}\,\mathsf E(dk)$ with a projection valued measure $\mathsf E$, and $F(A)=\norm{\mathsf E(A)f}^2$ is the spectral measure of the field, a finite symmetric measure of mass $m_2$. For a function $a$ on $\R^2$ we write $a(D)g=\int a(k)\,\mathsf E(dk)g$. If $a$ is smooth with compact support then $a(D)g=\int\check a(y)\,U_yg\,dy$ with $\check a\in L^1$, so $a(D)$ is bounded on $L^4$. The symbol of $L=(\Delta+1)(\Delta+q^2)$ is $L(k)=(1-\abs k^2)(q^2-\abs k^2)$, and $\E(L\varphi)^2=\int L(k)^2F(dk)$. So $L\varphi=0$ means that $F$ is carried by $K=S_1\cup S_q$, where $S_\rho=\{\abs k=\rho\}$. A trigonometric polynomial $\varphi=\sum a_ke^{ik\cdot x}$ has $F=\sum\abs{a_k}^2\delta_k$.
+
+Every stationary field is a mixture of ergodic ones, and $m_j$ and $\E(L\varphi)^2$ are averaged accordingly. Hence minima can be computed on ergodic fields, and every minimizer is a mixture of ergodic minimizers. \emph{In the proofs all fields are ergodic.}
+
+\subsection{Stars}
+Every $k\in K$ lies in exactly one of the sets $e^{i\theta}D$ with $\theta\in\R/(\pi/6)\Z$: take $\theta=\arg k$ if $\abs k=1$ and $\theta=\arg k-\pi/12$ if $\abs k=q$. We call $e^{i\theta}D$ a star.
+
+\begin{lemma}\label{lem:rigid}
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item An element of $\Lat$ of modulus $1$ or $q$ belongs to $D$.
+\item If $k_1,k_2,k_3\in K$ and $k_1+k_2+k_3=0$, then the three vectors lie in one star.
+\item If $k_1,\dots,k_4\in K$ add up to zero and three of them lie in one star, then so does the fourth.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) The number $1+\zeta$ has norm $\Phi_{12}(-1)=1$, so it is a unit of $\Lat$. Dividing by it if necessary we may assume that the element $v$ has modulus $1$. Complex conjugation commutes with the Galois group of the cyclotomic field, so all conjugates of $v$ have modulus $1$. By Kronecker's theorem $v$ is a root of unity, hence a power of $\zeta$.
+
+(ii) The side lengths $1$ and $q$ determine the angles of the triangle. For three equal lengths the vectors make angles of $2\pi/3$. For lengths $1,1,q$ the two unit vectors make an angle of $\pi/6$ and the long vector is opposite to their bisector. For lengths $1,q,q$ the two long vectors make an angle of $5\pi/6$ and the short vector is opposite to their bisector. In each case all three lie in one star.
+
+(iii) The fourth vector is minus the sum of the others, so it belongs to $e^{i\theta}\Lat\cap K$. Apply (i).
+\end{proof}
+
+\section{Fourth moments of stationary fields}\label{sec:moments}
+
+In this section $\varphi$ is ergodic with $L\varphi=0$. For a trigonometric polynomial all statements below are immediate, since $\tau$ is then the sum over all quadruples of wave vectors adding up to zero. A reader may assume this at first and continue with Section~\ref{sec:between}.
+
+Let $R=\{(k_1,\dots,k_4)\in K^4:\sum k_i=0\}$ and, for $j=2,3,4$, let $Z_j=\{k\in R:k_j=-k_1\}$.
+
+\begin{lemma}\label{lem:tau}
+There is a finite complex measure $\tau$ on $R$, invariant under permutations of the four variables, such that
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\E\bigl[\prod_{i=1}^4a_i(D)f\bigr]=\int\prod_{i=1}^4a_i(k_i)\,d\tau$ for all smooth $a_i$;
+\item on $Z_2$ the measure $\tau$ is the image of $F\otimes F$ under $(k,l)\mapsto(k,-k,l,-l)$, and on $Z_3$ and $Z_4$ it is the image under $(k,l)\mapsto(k,l,-k,-l)$ and $(k,l,-l,-k)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Bilinear forms.} For $\rho,\sigma\in\{1,q\}$ let $T=S_\rho\times S_\sigma$ and let $f_\rho=\mathsf E(S_\rho)f$, which equals $\chi_\rho(D)f$ for a smooth cut-off $\chi_\rho$. For $g\in C^\infty(T)$ with Fourier series $g=\sum\hat g_{mn}e^{im\arg k}e^{in\arg l}$ put
+\[
+B(g)=\sum_{m,n}\hat g_{mn}\,(e_mf_\rho)(e_nf_\sigma),
+\]
+where $e_m$ is the multiplier $e^{im\arg k}$. Since $\norm{e_mf_\rho}_4\le c(1+m^2)\norm{f}_4$, the series converges in $L^2(\Omega)$ and $\norm{B(g)}_2\le c\norm g_{C^8}$. For products, $B(a\otimes b)=(a(D)f_\rho)(b(D)f_\sigma)$. Translating the second factor gives
+\begin{equation}\label{eq:shift}
+B\bigl(g\,e^{il\cdot y}\bigr)=\sum_{m,n}\hat g_{mn}\,(e_mf_\rho)\,U_y(e_nf_\sigma),
+\end{equation}
+and $U_xB(g)=B(g\,e^{i(k+l)\cdot x})$. Consequently, for $h\in C_c^\infty(\R^2)$,
+\begin{equation}\label{eq:mult}
+h(D)B(g)=B\bigl(h(k+l)\,g\bigr).
+\end{equation}
+Define $B$ on $C^\infty(K^2)$ by adding the four tori. Since $f$ is real, $\conj{a(D)f}=a^*(D)f$ with $a^*(k)=\conj{a(-k)}$, so the left side of (a) equals $Q(a_1\otimes a_2,a_3^*\otimes a_4^*)$ with $Q(g,g')=\E[B(g)\conj{B(g')}]$. We show that
+\begin{equation}\label{eq:gamma}
+Q(g,g')=\int g(p)\,\conj{g'(p')}\,\gamma(dp\,dp')
+\end{equation}
+for a finite measure $\gamma$ on $K^2\times K^2$ carried by $\{\Sigma p=\Sigma p'\}$, where $\Sigma(k,l)=k+l$. Then $\tau$, the image of $\gamma$ under $(k_1,k_2,k_1',k_2')\mapsto(k_1,k_2,-k_1',-k_2')$, satisfies (a); it is permutation invariant because the left side of (a) is symmetric and products are dense.
+
+\emph{Sheets.} On $T$ the map $\Sigma$ has critical points exactly where $k$ and $l$ are parallel. We decompose $T$ into the antidiagonal $\{k+l=0\}$ (present if $\rho=\sigma$), the \emph{fold circles} $\Delta=\{k\parallel l,\ \abs{k+l}=c\}$ with $c=\rho+\sigma$ and, if $\rho\ne\sigma$, $c=\abs{\rho-\sigma}$, and the two open sets $P_\pm=\{\pm\det(k,l)>0\}$. Each $P_\pm$ is mapped by $\Sigma$ diffeomorphically onto the annulus $A=\{\abs{\rho-\sigma}<\abs s<\rho+\sigma\}$ (punctured at $0$), and each fold circle onto the circle $\abs s=c$. We call the sets $P_\pm$ and $\Delta$ of the four tori the \emph{sheets}, and write $p_j(s)$ for the point of the sheet $j$ with $k+l=s$. Let $\mu=F\otimes F$.
+
+\emph{Claim.} For each sheet $j$ there is a linear isometry $V_j\colon L^2(j,\mu)\to L^2(\Omega)$ with $V_j(h(k+l)g)=h(D)V_jg$ such that for all $g\in C^\infty(K^2)$
+\begin{equation}\label{eq:sheets}
+B(g)=\E B(g)+\sum_jV_j(g|_j),\qquad\E B(g)=\int g(k,-k)\,F(dk).
+\end{equation}
+
+The claim implies the lemma. The functions $V_jg$ have no spectrum at $0$, so they have mean zero, and $Q(g,g')=\E B(g)\,\conj{\E B(g')}+\sum_{i,j}\ip{V_ig}{V_jg'}$. Since $V_jg=g(p_j(D))V_j1$, we have $\ip{V_ig}{V_jg'}=\int g(p_i(s))\conj{g'(p_j(s))}\,\Gamma_{ij}(ds)$, where $\Gamma_{ij}(X)=\ip{\mathsf E(X)V_i1}{V_j1}$ has total variation at most $(\mu(i)\mu(j))^{1/2}$. This gives \eqref{eq:gamma}: the first term is carried by pairs $p,p'$ on antidiagonals and equals the image of $F\otimes F$ under $(k,l)\mapsto((k,-k),(l,-l))$, the other terms are carried by pairs $p,p'$ on sheets. Hence on $Z_2$ only the first term contributes, and since $F$ is symmetric we get (b) for $Z_2$. The cases $Z_3$ and $Z_4$ follow by permutation invariance.
+
+It remains to prove the claim.
+
+\emph{The mean.} $\E B(a\otimes b)=\E[(a(D)f)(b(D)f)]=\int a(k)\,b(-k)\,F(dk)$, and \eqref{eq:sheets} for $\E B(g)$ follows by continuity. By ergodicity $\mathsf E(\{0\})$ is the projection onto the constants.
+
+\emph{The open sheets.} Let $P=P_\pm$ and $g\in C_c^\infty(P)$. On $P$ the vector $l$ is a smooth function $l(s)$ of $s=k+l$, so by \eqref{eq:mult} $B(g\,e^{il\cdot y})$ is obtained from $B(g)$ by a multiplier of modulus one, and $\norm{B(g\,e^{il\cdot y})}=\norm{B(g)}$. For $g=a\otimes b$, \eqref{eq:shift} gives $\norm{B(g\,e^{il\cdot y})}^2=\E\bigl[\abs{a(D)f}^2\,U_y\abs{b(D)f}^2\bigr]$. Averaging over $y\in[-N,N]^2$ and letting $N\to\infty$, the mean ergodic theorem gives the limit $\E\abs{a(D)f}^2\,\E\abs{b(D)f}^2$. Hence
+\begin{equation}\label{eq:product}
+\norm{B(a\otimes b)}^2=\int\abs{a(k)b(l)}^2\mu(dk\,dl).
+\end{equation}
+On the other hand, if $\chi\in C_c^\infty(P)$ equals one on the support of $g$, then $B(g)=g(p(D))B(\chi)$ by \eqref{eq:mult}, where $p(s)$ is the inverse of $\Sigma$ on $P$. So $\norm{B(g)}^2=\int\abs g^2d\lambda$ for a positive measure $\lambda$ on $P$, which does not depend on the cut-off. By \eqref{eq:product}, $\lambda$ and $\mu$ agree on small product sets, hence on $P$. Thus $g\mapsto B(g)$ extends to an isometry $V_P$ of $L^2(P,\mu)$, and \eqref{eq:mult} is the intertwining relation.
+
+\emph{The fold circles.} Let $\Delta\subset T$ be a fold circle with value $c$ and $\mathsf E_c=\mathsf E(\{\abs s=c\})$. Let $g\in C^\infty(T)$ be supported in a small neighbourhood $W$ of $\Delta$. We show that
+\begin{equation}\label{eq:fold}
+\norm{\mathsf E_cB(g)}^2=\int_\Delta\abs g^2\,d\mu .
+\end{equation}
+On $T$ the function $\abs{k+l}$ attains its extreme value $c$ exactly on $\Delta$. Hence if $g$ vanishes near $\Delta$, the spectrum of $B(g)$ stays away from the circle $\abs s=c$ and $\mathsf E_cB(g)=0$. So $g\mapsto\mathsf E_cB(g)$ is an $L^2$-valued distribution of order at most $8$ supported on $\Delta$. On $\Delta$ we have $l=\ell(k+l)$ with $\ell(s)=\pm\sigma s/\abs s$, so $\psi=l-\ell(k+l)$ is smooth near $\Delta$ and vanishes on $\Delta$. Since $g\,e^{il\cdot y}=g\,e^{i\psi\cdot y}e^{i\ell(k+l)\cdot y}$, \eqref{eq:mult} shows that $\norm{\mathsf E_cB(g\,e^{il\cdot y})}=\norm{\mathsf E_cB(g\,e^{i\psi\cdot y})}$. A distribution of order $8$ supported on $\Delta$ vanishes on functions that vanish to order $9$ there \cite[Theorem~2.3.3]{Hormander}. Therefore $\mathsf E_cB(g\,e^{i\psi\cdot y})=\sum_{n\le8}\mathsf E_cB(g\,(i\psi\cdot y)^n)/n!$, and $\norm{\mathsf E_cB(g\,e^{il\cdot y})}^2$ is a polynomial in $y$. It is bounded, because \eqref{eq:shift} bounds $\norm{B(g\,e^{il\cdot y})}$ uniformly in $y$. A bounded polynomial is constant, so $\norm{\mathsf E_cB(g\,e^{il\cdot y})}=\norm{\mathsf E_cB(g)}$ for all $y$. Now average the identity
+\begin{equation}\label{eq:split}
+\norm{B(g\,e^{il\cdot y})}^2=\norm{\mathsf E_cB(g\,e^{il\cdot y})}^2+\norm{(1-\mathsf E_c)B(g\,e^{il\cdot y})}^2
+\end{equation}
+over $y$. By \eqref{eq:shift} and the mean ergodic theorem the left side tends to $\int_T\abs g^2d\mu$. In the last term, $g\,e^{il\cdot y}$ is supported in $W$, so the spectrum of $B(g\,e^{il\cdot y})$ avoids $0$ and the other fold circle; off the circle $\abs s=c$ it lies in $A$, and \eqref{eq:mult} with $h\in C_c^\infty(A)$, $h\nearrow1_A$, gives $(1-\mathsf E_c)B(g\,e^{il\cdot y})=V_{P_+}(g\,e^{il\cdot y})+V_{P_-}(g\,e^{il\cdot y})$. Writing $l_\pm(s)$ for the second component of $p_\pm(s)$, we get
+\[
+\norm{(1-\mathsf E_c)B(g\,e^{il\cdot y})}^2=\int_{P_+\cup P_-}\!\abs g^2d\mu+2\operatorname{Re}\int_Ag(p_+(s))\,\conj{g(p_-(s))}\,e^{i(l_+(s)-l_-(s))\cdot y}\,\Gamma_{+-}(ds).
+\]
+Since $l_+(s)\ne l_-(s)$ on $A$, the last integral averages to zero by dominated convergence. Comparing the limits in \eqref{eq:split} proves \eqref{eq:fold}. By \eqref{eq:fold}, $\mathsf E_cB(g)$ depends only on $g|_\Delta$, and $V_\Delta(g|_\Delta)=\mathsf E_cB(g)$ defines an isometry of $L^2(\Delta,\mu)$. For general $g\in C^\infty(T)$ we also have $\mathsf E_cB(g)=V_\Delta(g|_\Delta)$, by multiplying with a cut-off.
+
+\emph{Conclusion.} For $g\in C^\infty(T)$ the spectrum of $B(g)$ lies in $\abs{\rho-\sigma}\le\abs s\le\rho+\sigma$, the disjoint union of $A$, the fold circles and, if $\rho=\sigma$, the point $0$. Adding the corresponding projections gives \eqref{eq:sheets}.
+\end{proof}
+
+We also need the decomposition of a field into its parts on stars. It holds for two systems of stars: the stars $e^{i\theta}D$ on $K=S_1\cup S_q$, and, for $K=S_1$, the regular hexagons $e^{i\theta}\{\omega\in\Cx:\omega^6=1\}$, $\theta\in\R/(\pi/3)\Z$. In both cases every $k\in K$ lies in exactly one star, three vectors of $K$ with zero sum lie in one star, and the set of values $\abs{d+d'}$ with $d,d'$ in one star is finite. A field on one circle satisfies $L\varphi=0$, so Lemma~\ref{lem:tau} applies to it.
+
+Let $\mathcal A$ be the set of atoms of $F$ and $\alpha_k=\mathsf E(\{k\})f$ for $k\in\mathcal A$. By the mean ergodic theorem $\alpha_k$ is the limit in $L^4$ of averages of $e^{-ik\cdot y}U_yf$. Since $U_x\alpha_k=e^{ik\cdot x}\alpha_k$, ergodicity shows that $\abs{\alpha_k}^2=F(\{k\})$ is constant, and $\alpha_{-k}=\conj{\alpha_k}$. For a star $H$ let
+\[
+\varphi_H(x)=\sum_{k\in\mathcal A\cap H}\alpha_ke^{ik\cdot x},\qquad M_H=\E\varphi_H^2=\sum_{k\in H}F(\{k\}).
+\]
+Only countably many $\varphi_H$ are nonzero, and $\sum_HM_H\le m_2$; the difference is the mass of the continuous part of $F$. Call $(k,l)\in K^2$ \emph{mixed} if $k$ and $l$ lie in different stars.
+
+\begin{lemma}\label{lem:stars}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $m_3(\varphi)=\sum_Hm_3(\varphi_H)$.
+\item $m_2(\varphi)^2-\sum_HM_H^2=\mu\{\text{mixed pairs}\}$.
+\item $\sum_Hm_4(\varphi_H)=\tau(\Delta_4)$, where $\Delta_4\subset R$ consists of the quadruples with all four vectors in one star.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(b) Writing $H_k$ for the star of $k$, we have $\mu\{\text{same star}\}=\int F(H_k)\,F(dk)$. Here $F(H_k)=M_{H_k}$ vanishes unless $H_k$ carries an atom, and on the countably many finite stars carrying atoms $F$ is atomic. So the integral equals $\sum_HM_H^2$, and $\mu$ restricted to pairs in the same star is carried by pairs of atoms.
+
+(c) On $Z_j\cap\Delta_4$ the measure $\tau$ is given by Lemma~\ref{lem:tau}(b) and is carried by pairs in one star, hence by atoms. Now let $(k_1,\dots,k_4)\in\Delta_4$ have no two opposite vectors, and put $p=(k_1,k_2)$, $p'=(-k_3,-k_4)$. Near such points $\tau$ is given by the measures $(p_i,p_j)_*\Gamma_{ij}$, and $\abs{k_1+k_2}$ belongs to the finite set of nonzero values $\abs{d+d'}$. The measure $\Gamma_{ii}$ is the image of $\mu$ on the sheet $i$. Hence $\Gamma_{ii}$, restricted to those $s$ with such a modulus for which $p_i(s)$ lies in one star, is carried by the countably many $s$ for which $p_i(s)$ is a pair of atoms. Since $\abs{\Gamma_{ij}(X)}^2\le\Gamma_{ii}(X)\,\Gamma_{jj}(X)$, it follows that $\tau$ on these points is carried by quadruples of atoms. Thus $\tau|_{\Delta_4}$ is carried by $\mathcal A^4$. For atoms, taking $a_i$ concentrating at $k_i$ in Lemma~\ref{lem:tau}(a) gives $\tau(\{(k_1,\dots,k_4)\})=\E[\alpha_{k_1}\alpha_{k_2}\alpha_{k_3}\alpha_{k_4}]$. Summing over the quadruples in $H\cap\mathcal A$ with zero sum gives $\E\varphi_H^4$.
+
+(a) We have $m_3=\E[f^2f]=\ip{B(1)}{f}$, and $f$ has spectrum in $K$, so $m_3=\ip{\mathsf E(K)B(1)}{f}$. The radii of $K$ are not fold values. So by \eqref{eq:sheets}, $\mathsf E(K)B(1)=\sum_jV_j(1_{\{k+l\in K\}})$ over open sheets. Pairs with $k+l\in K$ lie in one star, so these functions are carried by pairs of atoms, and $V_j1_{\{(k,l)\}}=\alpha_k\alpha_l$. Hence $\mathsf E(K)B(1)=\sum\alpha_k\alpha_l$ over pairs of atoms in one star with $k+l\in K$, and $\ip{\alpha_k\alpha_l}{f}=\E[\alpha_k\alpha_l\alpha_{-k-l}]$.
+\end{proof}
+
+\section{The inequality between stars}\label{sec:between}
+
+In this section $K=S_1\cup S_q$, and $\varphi_\theta$, $M_\theta$ are the parts of the field on the star $e^{i\theta}D$.
+
+\begin{theorem}\label{thm:between}
+For every ergodic field with $L\varphi=0$,
+\begin{equation}\label{eq:between}
+m_4(\varphi)\ge\sum_\theta m_4(\varphi_\theta)+\kappa\Bigl(m_2(\varphi)^2-\sum_\theta M_\theta^2\Bigr),\qquad\kappa=\frac{17}{20}.
+\end{equation}
+\end{theorem}
+
+Note that $m_2^2-\sum M_\theta^2\ge\sum_{\theta\ne\theta'}M_\theta M_{\theta'}$.
+
+\subsection{The certificate principle}
+Let $s\ne0$. The unordered pairs $\{k,l\}\subset K$ with $k+l=s$ are of four types: SS (both short), LL (both long), and SL$+$, SL$-$ (one short and one long, the short one to the left or to the right of $s$). Here \emph{short} means $\abs k=1$ and \emph{long} means $\abs k=q$. There is at most one pair of each type. If $\abs s=q\pm1$ there is only one short--long pair, which we count as SL$+$. Let $\mathcal T(s)$ be the set of types whose pair exists and is mixed.
+
+\begin{proposition}\label{prop:principle}
+For $s\ne0$ let $G(s)$ be a real symmetric matrix indexed by $\mathcal T(s)$, depending only on $\abs s$, bounded and measurable, with diagonal entries $g_{T}(\abs s)$, where $g_{\mathrm{SL}+}=g_{\mathrm{SL}-}=g_{\mathrm{SL}}$. For a quadruple $M=(k_1,\dots,k_4)$ with zero sum and a splitting $\pi=\{\{a,b\},\{c,d\}\}$ into two pairs, put $s=k_a+k_b$, and let $V_\pi(M)=G_{\sigma\sigma'}(s)$ if $s\ne0$ and both $\{k_a,k_b\}$ and $\{k_c,k_d\}$ are mixed, where $\sigma'$ is the type of $\{k_a,k_b\}$ and $\sigma$ the type of $\{-k_c,-k_d\}$; otherwise let $V_\pi(M)=0$. Assume that
+\begin{enumerate}[label=\textup{(C\arabic*)}]
+\item $G(s)$ is positive semidefinite for every $s$;
+\item $g(\abs{k+l})+g(\abs{k-l})\le 3-\kappa$ for every mixed pair $\{k,l\}$, where $g$ is $g_{\mathrm{SS}}$, $g_{\mathrm{LL}}$ or $g_{\mathrm{SL}}$ according to the lengths of $k$ and $l$;
+\item $\sum_\pi V_\pi(M)=3$ for every zero-sum quadruple $M$ with no two opposite vectors and not contained in one star.
+\end{enumerate}
+Then \eqref{eq:between} holds.
+\end{proposition}
+
+The value $V_\pi$ does not depend on the order of the two pairs, because a rotation by $\pi$ preserves the types.
+
+\begin{proof}
+Let $w(M)=V_{\{12\}\{34\}}(M)$ on $R$.
+
+First, $\int w\,d\tau\ge0$. Write $G(s)=\sum_jv_j(s)v_j(s)^{\mathsf T}$ with bounded measurable $v_j$, and for $p=(k,l)$ let $h_j(p)=v_{j,T(p)}(\abs{k+l})$ if $p$ is mixed, with $T(p)$ its type, and $h_j(p)=0$ otherwise. By symmetry of $G$, $w(p,-p')=\sum_jh_j(p)h_j(p')$. The functions $h_j$ vanish on the antidiagonals, so by \eqref{eq:gamma} and the proof of Lemma~\ref{lem:tau}, $\int w\,d\tau=\sum_j\int h_j(p)h_j(p')\,\gamma(dp\,dp')=\sum_j\norm{\sum_iV_ih_j}^2\ge0$.
+
+Second, since $\tau$ is permutation invariant, $\int w\,d\tau=\int\bar w\,d\tau$, where $\bar w$ is the average of $w$ over the permutations of the four vectors. Let $Z=Z_2\cup Z_3\cup Z_4$ be the quadruples containing two opposite vectors and $N=R\setminus Z$. Both sets are permutation invariant. On $N$ we have $\bar w=\frac13\sum_\pi V_\pi$, which by (C3) equals $1$ off $\Delta_4$ and vanishes on $\Delta_4$, where no pair is mixed. On $Z$ we have $\int_Z\bar w\,d\tau=\int_Zw\,d\tau$. Here $w=0$ on $Z_2$; for a mixed pair $(k,l)$ the quadruples $(k,l,-k,-l)$ and $(k,l,-l,-k)$ have $w=g(\abs{k+l})$; and $w=0$ elsewhere on $Z$. By Lemma~\ref{lem:tau}(b) and the symmetry of $F$,
+\[
+\int_Zw\,d\tau=2\int_{\mathrm{mixed}}g(\abs{k+l})\,d\mu=\int_{\mathrm{mixed}}\bigl[g(\abs{k+l})+g(\abs{k-l})\bigr]d\mu .
+\]
+
+Third, by Lemma~\ref{lem:stars}(c), $m_4-\sum m_4(\varphi_\theta)=\tau(N\setminus\Delta_4)+\tau(Z\setminus\Delta_4)$. The set $Z\setminus\Delta_4$ consists of the three disjoint images of the mixed pairs in Lemma~\ref{lem:tau}(b), so $\tau(Z\setminus\Delta_4)=3\mu(\mathrm{mixed})$. Using Lemma~\ref{lem:stars}(b) and $\int_N\bar w\,d\tau=\tau(N\setminus\Delta_4)$ we obtain
+\[
+m_4-\sum_\theta m_4(\varphi_\theta)-\kappa\Bigl(m_2^2-\sum_\theta M_\theta^2\Bigr)=\int w\,d\tau+\int_{\mathrm{mixed}}\bigl[3-\kappa-g(\abs{k+l})-g(\abs{k-l})\bigr]d\mu .
+\]
+Both terms are nonnegative.
+\end{proof}
+
+For a trigonometric polynomial this is an identity between polynomials in the amplitudes whose right side is a visible sum of squares.
+
+\subsection{The certificate}\label{sec:cert}
+Let $t=\abs s^2$, $R_{\mathrm{SS}}=2$, $R_{\mathrm{LL}}=2q^2$, $R_{\mathrm{SL}}=1+q^2$. The diagonal entries are
+\[
+g_T(\abs s)=\frac{3-\kappa}2+e_T\,(R_T-t)+\delta_T(t),
+\]
+where the corrections $\delta_T$ are nonzero at only $28$ points. The off-diagonal entries are given by
+\begin{align*}
+\text{SS, LL:}&\quad a_1+g\,t, & \text{SL$+$, SL$-$:}&\quad a_2+g\,t,\quad a_2=\tfrac12\bigl(3-a_1-g(2+2q^2)\bigr),\\
+\text{SS, SL$\pm$:}&\quad 1+g_1\bigl(t-\tfrac{3+q^2}3\bigr), & \text{LL, SL$\pm$:}&\quad 1+g_2\bigl(t-\tfrac{1+3q^2}3\bigr),
+\end{align*}
+except for entries at $20$ values of $\abs s$, which are replaced. The replacements are specified by a list of $58$ zero-sum quadruples, each with three rational numbers of sum $3$: the values $V_\pi$ of its three splittings. The parameters are
+\begin{align*}
+e_{\mathrm{SS}}&=\tfrac{1087383}{5000000}, & e_{\mathrm{LL}}&=\tfrac{14342789}{100000000}, & e_{\mathrm{SL}}&=\tfrac{6867393}{25000000},\\
+g_1&=-\tfrac{9011617}{50000000}, & g_2&=-\tfrac{10026797}{50000000}, & g&=-\tfrac{3388467}{20000000},\\
+a_1&=\tfrac{167236169}{100000000}.
+\end{align*}
+The quadruples, their values and the corrections $\delta_T$ are in the certificate file
+\path{anc/certificates/star_interaction.json}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:between}]
+We check the conditions of Proposition~\ref{prop:principle}.
+
+\emph{(C3).} A quadruple is determined, up to the order inside each pair, by $s=k_1+k_2$ and the types of $\{-k_3,-k_4\}$ and $\{k_1,k_2\}$. So every quadruple that reads one of the replaced entries is a rotation or mirror image of a listed one. The program checks that the listed values, together with their mirror images, define the entries consistently; then each such quadruple has $\sum V_\pi=3$. Up to rotation there are finitely many quadruples with two vectors in one star (rotate that star to $D$; then $k_1,k_2\in D$ and $\{k_3,k_4\}$ is a decomposition of $-(k_1+k_2)$). The program enumerates them and checks that they read only replaced entries, with sum $3$, the splitting containing the pair in one star having value $0$. All other quadruples read only the affine formulas. For these the identity
+\[
+\abs{k_1+k_2}^2+\abs{k_1+k_3}^2+\abs{k_1+k_4}^2=\sum_{i=1}^4\abs{k_i}^2
+\]
+gives $\sum V_\pi=3$: with three short and one long vector each splitting is of type (SS, SL) and the sum is $3+g_1\bigl(\sum_\pi\abs s^2-(3+q^2)\bigr)=3$; with one short and three long vectors the same holds with $g_2$; with two of each there is one splitting of type (SS, LL) and two of type (SL$+$, SL$-$), and the sum is $a_1+2a_2+g(2+2q^2)=3$. Four vectors of equal length with zero sum contain two opposite ones.
+
+\emph{(C2).} Since $\abs{k+l}^2+\abs{k-l}^2=2R_T$, the affine parts add up to exactly $3-\kappa$, and (C2) becomes $\delta_T(t)+\delta_T(2R_T-t)\le0$, a finite check.
+
+\emph{(C1).} At the values of $\abs s$ with replaced or corrected entries the program proves positivity by interval $LDL^{\mathsf T}$ factorization of $128$ matrices. Elsewhere $G(s)$ is a principal submatrix of the matrix of the affine formulas over all types that exist at $s$, which is affine in $t$. After passing to the sum and difference of SL$+$ and SL$-$, it suffices to check positivity at the endpoints of the four intervals $[0,(q-1)^2]$, $[(q-1)^2,4]$, $[4,(q+1)^2]$, $[(q+1)^2,4q^2]$, with the types (SS, LL), all four, (LL, SL$\pm$) and (LL).
+
+All checks are carried out by \prog{verify\_star\_interaction}.
+\end{proof}
+
+\begin{proposition}
+The best constant $\kappa$ in \eqref{eq:between} lies in $[17/20,3/2]$.
+\end{proposition}
+
+\begin{proof}
+Let $e=(1,0)$, let $k$ be the unit vector with first component $(\sqrt3-3)/4$ and positive second component, and let $k'=k+2e$. Then $\abs{k'}=q$, and $e$, $k$, $k'$ lie in three different stars. For $\varphi=2\cos(e\cdot x)+2\eps_0\bigl(\cos(k\cdot x)-\cos(k'\cdot x)\bigr)$ one finds $m_2^2-\sum M_\theta^2=16\eps_0^2+O(\eps_0^4)$ and $m_4-\sum m_4(\varphi_\theta)=24\eps_0^2+O(\eps_0^4)$, so the ratio tends to $3/2$ as $\eps_0\to0$.
+\end{proof}
+
+\section{One star}\label{sec:star}
+
+A field on the star $D$ is $\psi_a(x)=\sum_{d\in D}a_de^{id\cdot x}$ with $a_{-d}=\conj{a_d}$. Its moments are polynomials in the $12$ complex variables; for $a\equiv1$ they are $(m_2,m_3,m_4)=(24,192,3384)$. Let
+\begin{equation}\label{eq:Pt}
+P_t(\psi)=(12-282t)\,m_2-m_3+t\,m_4+3384t-96,
+\end{equation}
+and write $P_t(a)=P_t(\psi_a)$. If $r=12t-282t^2$, then
+\begin{equation}\label{eq:EPt}
+E_r(t\psi)-t^3(96-3384t)=t^3P_t(\psi)
+\end{equation}
+for every field $\psi$.
+
+\begin{theorem}\label{thm:star}
+Let $t\in[4/141,5/141]$. Then $P_t(a)\ge0$. For $t>4/141$ equality holds exactly if $a_d=e^{i\lambda(d)}$ for a homomorphism $\lambda\colon\Lat\to\R/2\pi\Z$. For $t=4/141$ equality holds exactly if $a=0$ or $a$ is of this form.
+\end{theorem}
+
+\begin{proof}
+$P_t$ is affine in $t$. For $t=4/141$ and $t=5/141$ there are certificates
+\[
+P_t(a)=\sum_{s}v_s(a)^*G_s\,v_s(a),
+\]
+where $s$ runs over the $169$ elements of $\Lat$ that are sums of at most two elements of $D$, $v_s(a)$ is the vector of monomials of degree at most two and frequency $s$ (that is, $a_s$ if $s\in D$, and $a_da_{d'}$ with $d+d'=s$; for $s=0$ the constant $1$ and the numbers $\abs{a_d}^2$), and $G_s$ is a rational positive semidefinite matrix. The identity and the semidefiniteness are verified exactly by \prog{verify\_single\_star}. This proves $P_t\ge0$.
+
+The program also checks the kernels: for $s\ne0$ the kernel of $G_s$ is spanned by $(1,\dots,1)$; for $s=0$ it is spanned by $(1,\dots,1)$ at $t=5/141$, and by $(1,0,\dots,0)$ and $(0,1,\dots,1)$ at $t=4/141$. Hence $P_t(a)=0$ at an endpoint if and only if each $v_s(a)$ lies in the kernel. At $t=5/141$ this means that all $\abs{a_d}=1$ and that all monomials of equal frequency are equal. The program verifies that these relations generate a sublattice of $\Z^{24}$ whose quotient is free of rank $4$. The quotient is then identified with $\Lat$ by the frequency map, so $a_d=\chi(d)$ for a character $\chi$ of $\Lat$, which is unimodular. At $t=4/141$ all $\abs{a_d}^2$ equal a number $\nu$, and the relations $a_d=a_{d'}a_{d''}$ for triads $d=d'+d''$ give $\sqrt\nu=\nu$, so $\nu\in\{0,1\}$. For $t$ strictly between the endpoints, $P_t$ is a positive combination of the two forms, and $P_t(a)=0$ forces both to vanish.
+\end{proof}
+
+\begin{corollary}\label{cor:star}
+Every field on a single star satisfies $E_{16/141}(\varphi)\ge0$, and therefore $m_3^2\le\frac{64}{141}m_2m_4$.
+\end{corollary}
+
+\begin{proof}
+For each $\omega$ the realization is a trigonometric polynomial on a star, which we write as $\frac4{141}\psi_a$ after a rotation. Theorem~\ref{thm:star} and \eqref{eq:EPt} show that its spatial average of $\frac{16}{141}\varphi^2-\varphi^3+\varphi^4$ is nonnegative. Now take expectations. Applying the result to $\lambda\varphi$, $\lambda\in\R$, gives $\frac{16}{141}m_2\lambda^2-m_3\lambda^3+m_4\lambda^4\ge0$, which is the second claim.
+\end{proof}
+
+\begin{remark}\label{rem:hessian}
+At $a\equiv1$, in the variables $a_d=(1+\rho_d)e^{i\theta_d}$, the Hessian of $P_t$ has the amplitude eigenvalues $48(1-17t)$, $48(2-13t)$, $48(47t-1)$ with multiplicities $9,2,1$ and the phase eigenvalues $72(1-12t)$ and $0$ with multiplicities $8,4$. The zero eigenvalues are the two translations and the two phasons. This is checked by \prog{verify\_constants}.
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:main}
+
+\begin{proposition}\label{prop:Q}
+Every ergodic field with $L\varphi=0$ satisfies $m_3^2\le\frac{64}{141}m_2m_4$. Equality holds only if $\varphi$ is $0$ or a multiple of a field $\Psi_{\theta,\lambda}$ as in Theorem~\ref{thm:main}\textup{(a)}.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:stars}(a), Corollary~\ref{cor:star} and the Cauchy--Schwarz inequality,
+\[
+\abs{m_3}\le\sum_\theta\Bigl(\tfrac{64}{141}M_\theta\,m_4(\varphi_\theta)\Bigr)^{1/2}\le\Bigl(\tfrac{64}{141}\sum_\theta M_\theta\sum_\theta m_4(\varphi_\theta)\Bigr)^{1/2}\le\Bigl(\tfrac{64}{141}m_2m_4\Bigr)^{1/2},
+\]
+using Theorem~\ref{thm:between} with $\kappa>0$ in the last step. In case of equality with $\varphi\ne0$ we need $m_4=\sum m_4(\varphi_\theta)$, so by \eqref{eq:between} $m_2^2=\sum M_\theta^2$: there is one star and $\varphi=\varphi_\theta$. Equality in $m_3^2\le\frac{64}{141}m_2m_4$ means that $E_{16/141}(\lambda\varphi)=0$ for some $\lambda\ne0$. So every realization of $\lambda\varphi$ has vanishing energy, and Theorem~\ref{thm:star} with $t=4/141$ gives the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $S=m_2$, $M_d=S-\sum_\theta M_\theta\ge0$ and $\kappa=17/20$. By Theorem~\ref{thm:between} and Lemma~\ref{lem:stars}(a),
+\begin{equation}\label{eq:sum}
+E_r(\varphi)\ge\sum_\theta E_r(\varphi_\theta)+rM_d+\kappa\Bigl(S^2-\sum_\theta M_\theta^2\Bigr).
+\end{equation}
+Let $\delta=16/141-r$. For $r\in[10/141,16/141]$, Theorem~\ref{thm:star} with \eqref{eq:EPt} and Corollary~\ref{cor:star} give for each star
+\begin{equation}\label{eq:perstar}
+E_r(\varphi_\theta)\ge\max\{e(r),\,-\delta M_\theta\}.
+\end{equation}
+
+\textup{(c)} At $r=16/141$ the right side of \eqref{eq:sum} is nonnegative. Hence for $r>16/141$, $E_r\ge(r-16/141)m_2$, and only $\varphi=0$ is a minimizer.
+
+\textup{(b)} At $r=16/141$ equality $E_r=0$ requires $M_d=0$ and $S^2=\sum M_\theta^2$, so at most one star, and $E_r(\varphi_\theta)=0$. Now apply Theorem~\ref{thm:star} with $t=4/141$ to the realizations.
+
+\textup{(a)} Let $e=e(r)<0$, so $\delta>0$. We first note that $-e>\delta^2/(2\kappa)$. With $t(r)=4/141+u$, $0<u\le1/141$, one has $\delta=u(282u+4)$ and $-e=3384\,u\,t^3$, so the claim is $2\kappa\cdot3384\,(u+4/141)^3>u\,(282u+4)^2$. The difference of the two sides decreases in $u$ and is positive at $u=1/141$, where after multiplication by $141^3$ it reads $719100>715716$.
+
+Let $M_*=-e/\delta$, so $M_*>\delta/(2\kappa)$. Suppose first that some star has $M_{\theta_0}\ge M_*$. Since $S^2-\sum M_\theta^2\ge2M_{\theta_0}(S-M_{\theta_0})$ and $rM_d\ge-\delta M_d$, \eqref{eq:sum} and \eqref{eq:perstar} give
+\[
+E_r(\varphi)\ge e+(2\kappa M_{\theta_0}-\delta)(S-M_{\theta_0})\ge e,
+\]
+with strict inequality unless $S=M_{\theta_0}$. Suppose now that all $M_\theta<M_*$. Then \eqref{eq:sum} gives $E_r\ge-\delta S+\kappa(S^2-\sum M_\theta^2)$. If $S\le M_*$, this is at least $-\delta S\ge e$, and equality would require $S=M_*$ and $S^2=\sum M_\theta^2$, that is, one star of mass $M_*$, which is excluded. If $S>M_*$, then $\sum M_\theta^2$ is at most $M_*^2+(S-M_*)^2$ for $S\le2M_*$ and at most $M_*S$ for $S\ge2M_*$, so in both cases $S^2-\sum M_\theta^2\ge2M_*(S-M_*)$ and $E_r\ge e+(2\kappa M_*-\delta)(S-M_*)>e$.
+
+So $E_r\ge e(r)$, and equality forces $\varphi=\varphi_{\theta_0}$ with $E_r(\varphi_{\theta_0})=e(r)$. Then almost every realization has energy $e(r)$, and by Theorem~\ref{thm:star} its amplitudes are $t(r)e^{i\lambda(d)}$. The star $\theta_0$ is invariant under translations, and translations act on $\lambda$ by $\lambda(d)\mapsto\lambda(d)+e^{i\theta_0}d\cdot x$. Since a basis of $\Lat$ is linearly independent over $\Z$, this action on the torus of homomorphisms is uniquely ergodic, so $\lambda$ is uniformly distributed. These fields attain $e(r)$.
+\end{proof}
+
+\section{One wavelength: proof of Theorem~\ref{thm:one}}\label{sec:one}
+
+Now $K=S_1$ and $\varphi_\theta$ are the parts on the hexagons. Two unit vectors with a nonzero sum are determined by the sum, so every zero-sum quadruple on $S_1$ contains two opposite vectors. By Lemmas~\ref{lem:tau} and~\ref{lem:stars} this gives the identity $m_4=\sum m_4(\varphi_\theta)+3(m_2^2-\sum M_\theta^2)$, and $m_3=\sum m_3(\varphi_\theta)$. Hence, with $S=m_2$ and $M_d=S-\sum M_\theta$,
+\begin{equation}\label{eq:onesum}
+E_r(\varphi)=\sum_\theta E_r(\varphi_\theta)+rM_d+3\Bigl(S^2-\sum_\theta M_\theta^2\Bigr).
+\end{equation}
+
+\begin{lemma}\label{lem:hex}
+A field on one hexagon with $m_2=M$ satisfies $E_r\ge g(M)$, where
+\[
+g(M)=rM+\min\Bigl\{\tfrac32M^2,\ \tfrac52M^2-\sqrt{2/3}\,M^{3/2}\Bigr\}.
+\]
+Equality holds for stripes if the first term is smaller and for hexagons if the second is smaller.
+\end{lemma}
+
+\begin{proof}
+Let $x_1,x_2,x_3$ be the squared moduli of the three amplitudes, $P=\sum x_i=M/2$, $\sigma_2=\sum_{i<j}x_ix_j$, $\sigma_3=x_1x_2x_3$, and $\Phi$ the sum of the three phases. In a realization $m_3=12\sqrt{\sigma_3}\cos\Phi$ and $m_4=6P^2+12\sigma_2$, so
+\[
+E_r=rM+\tfrac32M^2+12\bigl(\sigma_2-\sqrt{\sigma_3}\cos\Phi\bigr).
+\]
+By Newton's inequality $\sigma_2^2\ge3P\sigma_3$. If $3P\ge1$ then $\sigma_2-\sqrt{\sigma_3}\ge\sqrt{\sigma_3}(\sqrt{3P}-1)\ge0$. If $3P<1$ then $\sqrt{\sigma_3}\le(P/3)^{3/2}$ gives $\sigma_2-\sqrt{\sigma_3}\ge(P/3)^{3/2}(\sqrt{3P}-1)=P^2/3-(P/3)^{3/2}$, and $12$ times this is $M^2-\sqrt{2/3}M^{3/2}$. In the second case equality holds for $x_1=x_2=x_3$ and $\Phi=0$, in the first case for stripes, $\sigma_2=\sigma_3=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:one}]
+The function $h(M)=g(M)-3M^2$ is the minimum of the strictly concave functions $rM-\frac32M^2$ and $rM-\frac12M^2-\sqrt{2/3}M^{3/2}$. So it is strictly concave with $h(0)=0$, hence strictly subadditive, and $h(M)\le rM-\frac32M^2$. By \eqref{eq:onesum} and Lemma~\ref{lem:hex},
+\[
+E_r\ge\sum_\theta h(M_\theta)+rM_d+3S^2\ge\sum_\theta h(M_\theta)+h(M_d)+3S^2\ge h(S)+3S^2=g(S)\ge\min g .
+\]
+Equality requires $M_d=0$, a single hexagon, and equality in Lemma~\ref{lem:hex}. It remains to minimize $g$. The first branch has minimum $-r^2/6$ for $r<0$ and $0$ otherwise. In the second put $M=6t^2$; it equals $6t^2(r-2t+15t^2)$, with critical points at $r=3t-30t^2$, and its minimum is negative exactly if $r<1/15$, attained at $t=(1+\sqrt{1-40r/3})/20$. For $r<0$ let $\Delta(r)$ be the difference of the hexagonal and the striped minimum. Then $\Delta(0)<0$ and $\Delta'(r)=6t^2+r/3=t(1-4t)$. As $r$ decreases from $0$, $t$ increases from $1/10$, so $\Delta$ first decreases and then increases to $+\infty$. Hence it changes sign exactly once. Solving $\Delta=0$ gives $40t^2-16t+1=0$, so $t=(4+\sqrt6)/20$ and $r=-(21+9\sqrt6)/20$.
+\end{proof}
+
+\section{A certificate on and near the two circles}\label{sec:cont}
+
+The second certificate does not separate stars. It proves the lower bound of Theorem~\ref{thm:main} a second time for $r\in[352/3525,16/141]$, and it remains valid for wave vectors near the circles, which is what Section~\ref{sec:finite} needs.
+
+\subsection{Notation and data}
+Fix a small $\eta>0$ and let $A_\rho=\{\abs{\abs k-\rho}\le\eta\}$, $\rho\in\{1,q\}$. A \emph{near-shell field} is $\psi=\psi_1+\psi_q$ with $\psi\in L^4$ and the spectrum of $\psi_\rho$ in $A_\rho$. Let
+\[
+B=(\psi_1^2,\ \psi_q^2,\ 2\psi_1\psi_q),\qquad J=\partial_1\psi_1\,\partial_2\psi_q-\partial_2\psi_1\,\partial_1\psi_q .
+\]
+We use the indices $1$, $q$, $\Sigma$ for the components of $B$. Let $\chi_0$ be a smooth function on $[0,\infty)$ with $0\le\chi_0\le1$, equal to $1$ on $[0,1/40]$ and to $0$ on $[1/20,\infty)$. For even $n\ge2$ let $Z_n=(Z_n^1,Z_n^q)$, where, with $(v)_{\Cx}=v_1+iv_2$,
+\[
+Z_n^\rho(x)=\sum_{k,l}\chi_0(\abs{k+l}^2)\Bigl(\frac{(k-l)_{\Cx}}{2\rho}\Bigr)^{\!n}\hat\psi_\rho(k)\,\hat\psi_\rho(l)\,e^{i(k+l)\cdot x}
+\]
+(understood as a bilinear Fourier multiplier).
+
+For a parameter $t$ the data are polynomials $h_A,h_B,h_D,g_{11},g_{qq},g_{1q}$ and numbers $\beta,\gamma,b_1,b_q$ with coefficients in $\Q(\sqrt3)$. The certificate files give the coefficients in the bases $T_n((\tau-2)/2)$ for $h_A,g_{11}$; $T_n((\tau-2q^2)/(2q^2))$ for $h_B,g_{qq}$; and $T_n(u/2q)$ ($n$ even), $2q\,T_n(u/2q)$ ($n$ odd), with $u=\tau-1-q^2$, for $h_D,g_{1q}$. Here $\tau$ stands for $-\Delta$ and $T_n$ are Chebyshev polynomials. Let
+\[
+w(\tau)=q^2-\tfrac14(\tau-1-q^2)^2,\qquad \delta(\tau)=\frac{g_{1q}(\tau)-h_D(\tau)}{2w(\tau)},
+\]
+\[
+h_C(\tau)=3t-h_D\bigl((a+b)^2\bigr)-h_D\bigl((b-a)^2\bigr),\qquad a^2=1-\tfrac\tau4,\quad b^2=q^2-\tfrac\tau4,
+\]
+\[
+G(\tau)=\begin{pmatrix}g_{11}&h_C&h_A\\h_C&g_{qq}&h_B\\h_A&h_B&\frac12(g_{1q}+h_D)\end{pmatrix}.
+\]
+All of these are polynomials in $\tau$. For $\rho,\rho'\in\{1,q\}$ let $g^{(n)}_{\rho\rho'}$ be the $n$-th coefficient of $g_{\rho\rho'}$ in its basis, where $g_{q1}=g_{1q}$, and put
+\[
+H_{\rho\rho'}=3t-2g^{(0)}_{\rho\rho'},\qquad (K_n)_{\rho\rho'}=-2g^{(n)}_{\rho\rho'},
+\]
+\[
+K(\tau)_{\rho\rho'}=\sum_{n\ge2\text{ even}}(K_n)_{\rho\rho'}\Bigl(1-\frac\tau{4\rho^2}\Bigr)^{n/2}\Bigl(1-\frac\tau{4\rho'^2}\Bigr)^{n/2},
+\]
+\[
+Y=\begin{pmatrix}3384t-96&b_1&b_q\\b_1&H_{11}&H_{1q}\\b_q&H_{1q}&H_{qq}\end{pmatrix},\qquad \tilde G(\tau)=G(\tau)-\chi_0(\tau)^2\,K(\tau),
+\]
+where $K$ is placed in the $(1,q)$ block. Let $g_0^\rho=12-282t-2b_\rho$, and let $x^1,x^q\colon\R\to\R^3$ be smooth with
+\[
+x^1(1)=\bigl(-\tfrac12,\ -\tfrac32-2\gamma,\ \beta\bigr),\qquad x^q(q^2)=\bigl(-\tfrac32-2\beta,\ -\tfrac12,\ \gamma\bigr).
+\]
+Finally let
+\begin{equation}\label{eq:Sigma}
+\begin{aligned}
+\Sigma_t[\psi]={}&3384t-96+2\bigl(b_1\E\psi_1^2+b_q\E\psi_q^2\bigr)+\sum_\rho\E\bigl[g_0^\rho\,\psi_\rho^2+2\psi_\rho\,x^\rho(-\Delta)\cdot B\bigr]\\
+&+\E\bigl[B\cdot\tilde G(-\Delta)B\bigr]+4\,\E\bigl[J\,\delta(-\Delta)J\bigr]+\sum_n\E\bigl[Z_n^*K_nZ_n\bigr].
+\end{aligned}
+\end{equation}
+
+\subsection{The conditions}
+For $t=4/141$ and $t=22/705$ the certificates satisfy the following; the program \prog{verify\_continuous} checks each item.
+\begin{enumerate}[label=\textup{(I\arabic*)}]
+\item $h_A(\tau_1)+h_A(\tau_2)+h_A(\tau_3)=3t$ whenever three unit vectors and one vector of length $q$ add up to zero, where the $\tau_i$ are the squared lengths of the pairwise sums of the unit vectors.
+\item The same identity for $h_B$, with three vectors of length $q$ and one unit vector.
+\item $g_{11}(4)+2g_{11}(0)=3t$ and $g_{qq}(4q^2)+2g_{qq}(0)=3t$.
+\item $g_{1q}=h_D$ at $\tau=(q\pm1)^2$; hence $\delta$ is a polynomial.
+\end{enumerate}
+\begin{enumerate}[label=\textup{(P\arabic*)}]
+\item $G(\tau)$, restricted to the components that can occur at $\tau$, is positive semidefinite, where component $1$ occurs for $\tau\le4.001$, component $q$ for $\tau\le4q^2+0.001$, and component $\Sigma$ for $(q-1)^2-0.001\le\tau\le(q+1)^2+0.001$; on the last range also $\delta\ge0$.
+\item $G(\tau)-K(\tau)$ is positive semidefinite on the components $(1,q)$ for $0\le\tau\le1/20$.
+\item The matrices $K_n$ and $Y$ are positive semidefinite.
+\item For $\rho\in\{1,q\}$ the matrix $\begin{pmatrix}g_0^\rho&x^\rho(\rho^2)^{\mathsf T}\\x^\rho(\rho^2)&G(\rho^2)\end{pmatrix}$ is positive semidefinite with a one-dimensional kernel, spanned by a vector with nonzero first entry.
+\end{enumerate}
+All conditions are affine in the data and $t$ except for positivity, which is preserved under convex combinations. So the affine interpolation of the two certificates satisfies them for all $t\in[4/141,22/705]$ (for (P4), with the same kernel vector).
+
+\begin{theorem}\label{thm:cont}
+Let $t\in[4/141,22/705]$ and let $\eta$ be small.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The functions $x^\rho$ can be chosen such that $\Sigma_t[\psi]\ge0$ for all near-shell fields.
+\item $P_t(\psi)=\Sigma_t[\psi]+R_t[\psi]$ with $\abs{R_t[\psi]}\le K\,\norm{\rho(D)\psi}\bigl(\norm\psi_6^3+\norm\psi_4^2\bigr)$, where $\norm{\rho(D)\psi}^2=\sum_\rho\E\abs{(-\Delta-\rho^2)\psi_\rho}^2$.
+\item If $L\psi=0$, then $P_t(\psi)=\Sigma_t[\psi]\ge0$.
+\end{enumerate}
+\end{theorem}
+
+In particular, by \eqref{eq:EPt}, part \textup{(c)} shows $E_r(\varphi)\ge e(r)$ for all fields with $L\varphi=0$ and $r\in[352/3525,16/141]$, without Lemma~\ref{lem:tau} and Theorem~\ref{thm:between}.
+
+\subsection{The identity on the circles}\label{sec:identity}
+Let $\psi=\sum a_ke^{ik\cdot x}$ be a trigonometric polynomial with wave vectors on the two circles. We show that $P_t(\psi)=\Sigma_t[\psi]$. If $s=k+l\ne0$ with $\abs k=\abs l=\rho$, then $k-l$ is orthogonal to $s$ and $(k-l)_{\Cx}/(2\rho)=\pm i(1-\abs s^2/4\rho^2)^{1/2}s_{\Cx}/\abs s$. Since $n$ is even, $Z_n^\rho$ has at $s$ the coefficient $\chi_0\,(-1)^{n/2}(s_{\Cx}/\abs s)^n(1-\abs s^2/4\rho^2)^{n/2}$ times that of $\psi_\rho^2$. Hence for $s\ne0$ the terms with $Z_n$ cancel the term $-\chi_0^2K$ in $\tilde G$. At $s=0$ we have $B=(\E\psi_1^2,\E\psi_q^2,0)=:(M_1,M_q,0)$, and $\tilde G(0)=H$ on $(1,q)$: by (I3) and (I4) and $T_n(\pm1)=(\pm1)^n$,
+\[
+\tilde G(0)_{\rho\rho'}=G(0)_{\rho\rho'}+2\sum_{n\ge2\text{ even}}g^{(n)}_{\rho\rho'}=3t-2g^{(0)}_{\rho\rho'} .
+\]
+The quadratic terms of $\Sigma_t$ and $P_t$ agree, since $g_0^\rho+2b_\rho=12-282t$. The cubic terms agree for any $\beta,\gamma$: the values of $x^\rho$ are such that the terms $2\psi_\rho\,x^\rho\cdot B$ add up to $-m_3$, triad type by triad type. For example, let $N=\sum a_{k_1}a_{k_2}a_l$ over short $k_1,k_2$ and long $l$ with zero sum. These triads contribute $3N$ to $m_3$, and in $\Sigma_t$ they appear with $2\bigl[(-\tfrac32-2\beta)N+\beta\cdot 2N\bigr]=-3N$, from the long linear factor with $\psi_1^2$ and the short linear factor with $2\psi_1\psi_q$. The other types are similar.
+
+It remains to show that the terms in the second line of \eqref{eq:Sigma} add up to $t\,m_4$. For $s\ne0$ split the coefficient of $2\psi_1\psi_q$ at $s$ as $B_\Sigma=B_++B_-$ according to the sign of $\det(s,k)$, $k$ short. Then $J=\sqrt{w}\,(B_+-B_-)/2$ at $s$, and with $b=(B_1,B_q,B_+,B_-)$
+\[
+B^*G B+4\delta\abs J^2=b^*\,\mathbb G\, b,\qquad\mathbb G=\begin{pmatrix}g_{11}&h_C&h_A&h_A\\h_C&g_{qq}&h_B&h_B\\h_A&h_B&g_{1q}&h_D\\h_A&h_B&h_D&g_{1q}\end{pmatrix}
+\]
+(at $\abs s=q\pm1$, where $J=0$, split $B_\Sigma$ equally). So the sum over $s\ne0$ is a sum over zero-sum quadruples $(k_1,\dots,k_4)$ with $k_1+k_2\ne0$ of the entry of $\mathbb G$ at the types of $\{-k_3,-k_4\}$ and $\{k_1,k_2\}$ times $a_{k_1}\cdots a_{k_4}$.
+
+\emph{Quadruples without opposite vectors.} It suffices that the three splittings have entries adding up to $3t$. With three short and one long vector this is (I1), with one short and three long vectors (I2). With two short vectors $k_1,k_2$ and two long ones, the splitting $\{12\}\{34\}$ has entry $h_C(\tau)$, $\tau=\abs{k_1+k_2}^2$, and the other two have entries $h_D$, since their types are SL$+$ and SL$-$. Here $k_{1,2}=s/2\pm iav$ and $-k_{3,4}=s/2\pm ibv$ with $v$ the unit vector along $s$, so the two other values of $\abs s^2$ are $(a\pm b)^2$, and the definition of $h_C$ gives the sum $3t$.
+
+\emph{Quadruples with opposite vectors.} Let $x_k=\abs{a_k}^2$ and write $g_{kl}$ for $g_{\abs k\abs l}$. In $t\,m_4$ these quadruples contribute $3t\bigl(\sum_{k,l}x_kx_l-\sum_kx_k^2\bigr)$. The sum over $s\ne0$ contains
+\begin{multline*}
+\sum_{k+l\ne0}2g_{kl}(\abs{k+l}^2)x_kx_l-\sum_kg_{kk}(4\abs k^2)x_k^2\\
+=\sum_{k,l}\bigl[g_{kl}(\abs{k+l}^2)+g_{kl}(\abs{k-l}^2)\bigr]x_kx_l-\sum_k\bigl[2g_{kk}(0)+g_{kk}(4\abs k^2)\bigr]x_k^2 .
+\end{multline*}
+The terms at $s=0$ are $(M_1,M_q)H(M_1,M_q)^{\mathsf T}=\sum(3t-2g^{(0)}_{kl})x_kx_l$ and $\sum_nZ_n(0)^*K_nZ_n(0)$ with $Z_n(0)=\sum_ke^{in\arg k}x_k$. If $\vartheta$ is the angle between $k$ and $l$, then $\abs{k\pm l}^2=\abs k^2+\abs l^2\pm2\abs k\abs l\cos\vartheta$, so
+\[
+g_{kl}(\abs{k+l}^2)+g_{kl}(\abs{k-l}^2)=2\sum_{n\text{ even}}g^{(n)}_{kl}\cos n\vartheta .
+\] Hence the terms at $s=0$ equal $\sum[3t-g_{kl}(\abs{k+l}^2)-g_{kl}(\abs{k-l}^2)]x_kx_l$. Adding the two parts and using (I3) gives $3t\sum x_kx_l-3t\sum x_k^2$. This proves $P_t=\Sigma_t$ on the circles.
+
+\subsection{Proof of Theorem~\ref{thm:cont}}
+\begin{lemma}\label{lem:division}
+Fix $\rho_1,\dots,\rho_4\in\{1,q\}$ and let $V=\{(k_1,\dots,k_4):\sum k_i=0,\ \abs{k_i}=\rho_i\}$. A smooth rotation invariant function $m$ near $V$, on the space $\sum k_i=0$, which vanishes on $V$ has the form $m=\sum_i(\abs{k_i}^2-\rho_i^2)\,m_i$ with smooth $m_i$. The same holds for triples.
+\end{lemma}
+
+\begin{proof}
+For triples, $V$ consists of nondegenerate triangles, where the functions $\abs{k_i}^2$ have independent differentials, and the claim is Hadamard's lemma. For quadruples write $k_i=(\rho_i^2+u_i)^{1/2}z_i$ with $\abs{z_i}=1$ for $i\le3$. Then $\abs{k_4}^2-\rho_4^2=F(z)+\sum_{i\le3}u_ig_i(u,z)$ with $F(z)=\abs{\rho_1z_1+\rho_2z_2+\rho_3z_3}^2-\rho_4^2$. Modulo rotations, $z$ lies on a two-dimensional torus. A critical point of $F$ on $\{F=0\}$ has $z_2,z_3$ parallel to $\sum\rho_iz_i\ne0$, so all $k_i$ are collinear; call $\epsilon_i\rho_i$ their signed lengths, with $\sum\epsilon_i\rho_i=0$. The Hessian determinant in the angles of $z_2,z_3$ is $-4\rho_1\rho_2\rho_3\rho_4\epsilon_1\epsilon_2\epsilon_3\epsilon_4$. Since $q$ is irrational, a vanishing signed sum pairs equal lengths with opposite signs, so $\prod\epsilon_i=1$ and every such point is a nondegenerate saddle. A smooth $m_0(z)$ vanishing on $\{F=0\}$ is therefore divisible by $F$: near regular points by Hadamard's lemma, near saddles by Morse's lemma, $F=uv$, and $m_0(0,v)=m_0(u,0)=0$. Apply this to $m_0=m|_{u=0}$: $m_0=Fh$, hence $m=Fh+\sum u_im_i'=(\abs{k_4}^2-\rho_4^2)h+\sum_{i\le3}u_i(m_i'-g_ih)$.
+\end{proof}
+
+\begin{lemma}\label{lem:extension}
+Let $G(\tau)$ be a smooth symmetric $3\times3$ matrix, $g_0>0$ and $x_0\in\R^3$, such that $\begin{pmatrix}g_0&x_0^{\mathsf T}\\x_0&G(\tau_0)\end{pmatrix}$ is positive semidefinite with kernel spanned by $(1,v)$. There is a quadratic polynomial $x(\tau)$ with $x(\tau_0)=x_0$ such that $\begin{pmatrix}g_0&x(\tau)^{\mathsf T}\\x(\tau)&G(\tau)\end{pmatrix}$ is positive semidefinite for $\tau$ near $\tau_0$.
+\end{lemma}
+
+\begin{proof}
+We need $S(\tau)=G(\tau)-x(\tau)x(\tau)^{\mathsf T}/g_0\ge0$. The assumption says that $g_0=-x_0\cdot v$, that $S(\tau_0)\ge0$ and that the kernel of $S(\tau_0)$ is spanned by $v$. Let $x(\tau)=x_0+(\tau-\tau_0)x_1+(\tau-\tau_0)^2\nu v$ with $x_1=-\bigl(v^{\mathsf T}G'(\tau_0)v/2\abs v^2\bigr)v$. Then $v^{\mathsf T}Sv$ has vanishing derivative at $\tau_0$, and with $d=\tau-\tau_0$, $v^{\mathsf T}S(\tau)v=d^2(c+2\nu\abs v^2)+O(d^3)$ with $c$ independent of $\nu$. For $z\perp v$, $v^{\mathsf T}S(\tau)z=O(d)\abs z+O_\nu(d^2)\abs z$, where the first constant does not depend on $\nu$, and $z^{\mathsf T}S(\tau)z\ge\lambda\abs z^2$ with $\lambda>0$ for small $d$. Choosing $\nu$ large and then $d$ small makes the form on $\alpha v+z$ nonnegative.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cont}]
+\emph{(b) and (c).} Every term of $P_t$ and $\Sigma_t$ is a multilinear form $\E[M(\psi_{\rho_1},\dots)]$ with a Fourier multiplier $M$ with smooth symbol. Such a form depends only on the values of the symbol on $\sum k_i=0$ and is continuous on $L^4$. The quadratic terms of $P_t$ and $\Sigma_t$ agree. Symmetrize the difference of the cubic and quartic symbols for each choice of radii. By Section~\ref{sec:identity}, applied to trigonometric polynomials with generic amplitudes, the symmetrized symbol vanishes on $V$. By Lemma~\ref{lem:division} it is $\sum(\abs{k_i}^2-\rho_i^2)m_i$, so $R_t[\psi]$ is a sum of forms $\E[M_i(\psi,\dots,(-\Delta-\rho_i^2)\psi_{\rho_i},\dots)]$ with smooth compactly supported symbols $m_i$. H\"older's inequality gives (b). If $L\psi=0$ these forms vanish, which gives $P_t=\Sigma_t$ for all such fields.
+
+\emph{(a).} Choose $x^\rho$ by Lemma~\ref{lem:extension} and (P4), with $\eta$ so small that the block matrix is nonnegative for $\tau=\abs k^2$, $k\in A_\rho$. Let $M=\E B=(M_1,M_q,0)$. Since $\tilde G(0)=H$ on $(1,q)$ (Section~\ref{sec:identity} used only (I3) and (I4) here), $\E[B\cdot\tilde G(-\Delta)B]=M^{\mathsf T}HM+\E[(B-M)\cdot\tilde G(-\Delta)(B-M)]$. Therefore
+\begin{align*}
+\Sigma_t={}&(1,M_1,M_q)\,Y\,(1,M_1,M_q)^{\mathsf T}+\sum_n\E[Z_n^*K_nZ_n]+4\,\E[J\delta(-\Delta)J]\\
+&+\sum_\rho\E\bigl[g_0^\rho\psi_\rho^2+2\psi_\rho x^\rho(-\Delta)\cdot B\bigr]+\E\bigl[(B-M)\cdot\tilde G(-\Delta)(B-M)\bigr].
+\end{align*}
+The first two terms are nonnegative by (P3), the third by (P1), since the spectrum of $J$ lies in the range of $\abs s$ where $\delta\ge0$. In the last line, $\psi_\rho$ only sees the part $B_\rho$ of $B-M$ with spectrum in $A_\rho$, and there $\chi_0=0$. So the terms with spectrum in $A_\rho$ form $\E$ of the block matrix of Lemma~\ref{lem:extension} applied to $(\psi_\rho,B_\rho)$, which is nonnegative. The rest is $\E[B'\cdot\tilde G(-\Delta)B']$ with $B'$ away from $A_1\cup A_q$. Where $\chi_0=0$, $\tilde G=G\ge0$ by (P1). Where $\chi_0>0$, only the components $1,q$ occur, and $\tilde G=(1-\chi_0^2)G+\chi_0^2(G-K)\ge0$ by (P1) and (P2).
+\end{proof}
+
+\section{Finite penalty}\label{sec:finite}
+
+Let $W(k)=L(k)^2=(1-\abs k^2)^2(q^2-\abs k^2)^2$, so that $E_{r,C}(\varphi)=C\int W\,dF+E_r(\varphi)$. Let $f(v)=rv^2-v^3+v^4$.
+
+\subsection{Existence}
+Take a minimizing sequence $\varphi_n$. Since $f(v)\ge v^4/2-K$, the numbers $\E\varphi_n^4$ and $\E(L\varphi_n)^2$ are bounded. Elliptic regularity bounds $\E\norm{\varphi_n}_{H^4(B_R)}^2$ for every ball, so the laws are tight in $H^s_{\mathrm{loc}}$, $s<4$. A limit law is translation invariant, and by weak lower semicontinuity and Fatou's lemma it has energy at most $\liminf E_{r,C}(\varphi_n)$. So the minimum is attained.
+
+\subsection{Upper bound}
+The dodecagonal quasicrystal $u=t\Psi_{\theta,\lambda}$ has $Lu=0$, so $\min E_{r,C}\le e(r)$ for every $C$. Let $g=\sum_{s\notin D}g_se^{ie^{i\theta}s\cdot x}$ be the part of $f'(u)=2ru-3u^2+4u^3$ with wave vectors outside $e^{i\theta}D$, a finite sum over $s\in\Lat$, and let
+\[
+e_1(t)=\sum_{s\notin D}\frac{\abs{g_s}^2}{4W(s)} .
+\]
+By Lemma~\ref{lem:rigid}(i), $W(s)>0$ for these $s$.
+
+\begin{proposition}\label{prop:upper}
+For $r$ in a neighbourhood of $[10/141,16/141]$ and $C\ge1$, $\min E_{r,C}\le e(r)-e_1(t)/C+K/C^2$, where $t=t(r)$.
+\end{proposition}
+
+\begin{proof}
+Let $\varphi=u-\sum_{s\notin D}g_se^{ie^{i\theta}s\cdot x}/(2CW(s))$. Then $C\,\E(L\varphi)^2=\sum\abs{g_s}^2/(4CW(s))$, and $\E f(\varphi)=\E f(u)+\E[f'(u)(\varphi-u)]+O(C^{-2})=e(r)-\sum\abs{g_s}^2/(2CW(s))+O(C^{-2})$.
+\end{proof}
+
+Explicitly, $e_1=c_4t^4+c_5t^5+c_6t^6$ with $c_4=51702-29544\sqrt3\approx530.29$, $c_5=-1905792+1089024\sqrt3\approx-19547$ and $c_6\approx216749$, also in $\Q(\sqrt3)$; the exact value is computed by \prog{verify\_finite\_penalty}. It gives $e_1\approx9.728\cdot10^{-5}$ at $t=4/141$, and $e_1$ increases on $[4/141,5/141]$.
+
+\subsection{Fields with small periods}
+\begin{lemma}\label{lem:planes}
+Let a two-dimensional $\Q$-subspace of $\Q(\zeta)$ contain two elements of $D$ that are linearly independent. Then its intersection with $D$ consists of two or three pairs $\pm d$. If it consists of three pairs, they form a triad, $\pm d_1\pm d_2\pm d_3=0$ for suitable signs; if of two pairs $\pm d_1,\pm d_2$, then $\pm d_1\pm d_2\notin D$.
+\end{lemma}
+
+This is a finite enumeration ($16$ planes with three pairs and $18$ with two), carried out by \prog{verify\_finite\_penalty}.
+
+Let $\Lambda$ be a lattice generated by two vectors of length at most $\ell\ge1$, and $\Lambda^*$ its dual. Nonzero elements of $\Lambda^*$ have length at least $2\pi/\ell$. Let $c>0$ be small, $\delta=c\,\ell^{-4}$, and $N=\{k\in\Lambda^*:\abs{\abs k-1}<\delta\text{ or }\abs{\abs k-q}<\delta\}$.
+
+\begin{proposition}\label{prop:periodic}
+If $c$ is small enough, every real trigonometric polynomial $u$ with wave vectors in $N$ satisfies $m_3^2\le\frac{40}{141}m_2m_4$. Consequently $E_r(u)\ge(r-10/141)\,m_2$.
+\end{proposition}
+
+The second statement follows from the first because $rm_2-\sqrt{40m_2m_4/141}+m_4\ge(r-10/141)m_2$.
+
+\begin{proof}
+We call $\{\pm k_1,\pm k_2,\pm k_3\}\subset N$ with $k_1+k_2+k_3=0$ a \emph{triad}.
+
+\emph{Step 1.} If $k_1+k_2+k_3=0$ with $k_i\in N$, there are $\theta$ and $d_i\in D$ with $d_1+d_2+d_3=0$ and $\abs{k_i-e^{i\theta}d_i}\le K\delta$: the radii differ from $1$ or $q$ by less than $\delta$, the corresponding exact triangle is nondegenerate, so the angles differ from those of an exact triangle by at most $K\delta$; apply Lemma~\ref{lem:rigid}(ii).
+
+\emph{Step 2.} Two triads containing the same pair $\pm k_1$ are equal. Let them be $\{k_1,k_2,k_3\}$ and $\{k_1,k_4,k_5\}$ up to signs. By Step~1 all five vectors are within $K\delta$ of $e^{i\theta}d_i$ for one $\theta$ and suitable $d_i\in D$. The coordinates of elements of $N$ in a basis of $\Lambda^*$ are $O(\ell)$, so there are integers $n_1,n_2,n_4$, not all zero, with $\abs{n_i}\le K\ell^2$ and $n_1k_1+n_2k_2+n_4k_4=0$. Then $x=n_1d_1+n_2d_2+n_4d_4\in\Lat$ satisfies $\abs x\le K\ell^2\delta=Kc\,\ell^{-2}$, while its conjugate under $\zeta\mapsto\zeta^5$ satisfies $\abs{x'}\le K\ell^2$. If $x\ne0$, its norm $\abs x^2\abs{x'}^2$ is a positive integer, which is impossible for small $c$. So $x=0$. Since $k_1,k_2$ are linearly independent, $n_4\ne0$, and $d_4$ lies in the plane spanned by $d_1,d_2$. By Lemma~\ref{lem:planes} $d_4$ is one of $\pm d_1,\pm d_2,\pm d_3$, and since points of $\Lambda^*$ are $2\pi/\ell$ apart, $k_4$ is one of $\pm k_1,\pm k_2,\pm k_3$. The same holds for $k_5$. A triad contains three different pairs, because $2k\notin N$ for $k\in N$. So both triads equal $\{\pm k_1,\pm k_2,\pm k_3\}$.
+
+\emph{Step 3.} Hence $N$ is the disjoint union of triads and a set of vectors in no triad. For a triad $b$ let $\Gamma=\Z k_1+\Z k_2$. Then $\Gamma\cap N=b$: an element $n_1k_1+n_2k_2\in N$ has bounded coefficients, because $d_1,d_2$ are linearly independent; it lies within $K\delta$ of $e^{i\theta}(n_1d_1+n_2d_2)$, and an element of $\Lat$ with bounded coefficients that is this close to the circles lies on them, hence in $D$. So $n_1d_1+n_2d_2$ is one of $\pm d_i$ by Lemma~\ref{lem:planes}, and $n_1k_1+n_2k_2$ is the corresponding $\pm k_i$.
+
+\emph{Step 4.} For a triad $b$ let $u_b$ be the part of $u$ with wave vectors in $b$, $M_b=\E u_b^2$, $T_b=\sum_{k\in b}\abs{\widehat{u_b^2}(k)}^2$, and let $x_1,x_2,x_3$ be the squared moduli of its amplitudes. Then $M_b=2(x_1+x_2+x_3)$, $T_b=8(x_1x_2+x_2x_3+x_3x_1)\le\frac23M_b^2$, and $m_4(u_b)=\frac32(M_b^2+T_b)$. The triads are disjoint, so $\sum_bM_b\le m_2$. A pair of wave vectors with sum $k\in N$ forms a triad with $-k$. So the coefficient of $u^2$ at $k$ vanishes if $k$ lies in no triad, and equals that of $u_b^2$ if $k\in b$. Hence $m_3(u)=\sum_bm_3(u_b)$, and $T:=\sum_{k\in N}\abs{\widehat{u^2}(k)}^2=\sum_bT_b$. By Cauchy--Schwarz, $\abs{m_3(u)}\le\sqrt{m_2T}$, $\abs{m_3(u_b)}\le\sqrt{M_bT_b}$, and similarly for sums of triads. Also $m_4\ge m_2^2+T$.
+
+Moreover, for a triad $b$ and $v=u-u_b$,
+\begin{equation}\label{eq:onetriad}
+m_4(u)\ge m_4(u_b)+(\E v^2)^2+\sum_{b'\ne b}T_{b'} .
+\end{equation}
+Let $\Pi$ be the projection onto the frequencies in $\Gamma$, an average over translations, which preserves positivity. By Step~3, $\Pi u=u_b$ and $\Pi v=0$, so $\Pi(u^2)=u_b^2+\Pi(v^2)$. Hence $m_4(u)\ge\E(u_b^2+\Pi v^2)^2+\sum_{k\in N\setminus b}\abs{\widehat{u^2}(k)}^2\ge m_4(u_b)+(\E v^2)^2+\sum_{b'\ne b}T_{b'}$.
+
+\emph{Step 5.} Normalize $m_2=1$ and let $a=\max_bM_b$. If $a\le7/10$, then $\sum M_b^2\le29/50$, so $T\le29/75$ and $m_3^2/m_4\le T/(1+T)\le29/104<40/141$. If $a>7/10$, apply \eqref{eq:onetriad} to the largest triad and write $T_b=\frac23a^2y^2$, $\sum_{b'\ne b}T_{b'}=\frac23(1-a)^2z^2$ with $y,z\in[0,1]$. Here $\E v^2=1-a$, because $u_b$ and $v$ have different wave vectors. Since $m_3(u)=m_3(u_b)+\E v^3$ and $\abs{\E v^3}^2\le\E v^2\sum_{b'\ne b}T_{b'}$, we get
+\[
+\frac{m_3^2}{m_4}\le\frac{\frac23\bigl(a^{3/2}y+(1-a)^{3/2}z\bigr)^2}{\frac32a^2+a^2y^2+(1-a)^2+\frac23(1-a)^2z^2}.
+\]
+The right side increases with $y$ and with $z$, so it is at most $4\bigl(a^{3/2}+(1-a)^{3/2}\bigr)^2/\bigl(15a^2+10(1-a)^2\bigr)$. With $w=(1-a)/a\in[0,3/7]$, the bound $\le40/141$ reads $141(1+w^{3/2})^2\le(150+100w^2)(1+w)$. Since $2w^{3/2}\le w+w^2$, it follows from $9+9w-41w^2-41w^3\ge0$, a concave function which is positive at $w=0$ and at $w=3/7$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:finite}\textup{(a)}]
+Only fields with $E_{r,C}(\varphi)\le0$ matter. Then $\E\varphi^4\le K$ and $C\,\E(L\varphi)^2\le K$. Let $u$ be the part of $\varphi$ with wave vectors in $N$ and $h=\varphi-u$. Counting points of $\Lambda^*$ gives $\sum_{\Lambda^*\setminus N}W^{-1}\le K(\ell^2\delta^{-2}+\ell^2)$, so $\norm h_\infty\le\sum\abs{\hat h(k)}\le K\ell^5C^{-1/2}$. For $C\ge\ell^{10}$ this is bounded, hence $\norm u_4\le K$ and $\E f(\varphi)\ge\E f(u)-K\norm h_\infty$. By Proposition~\ref{prop:periodic}, $\E f(u)\ge0$. So $E_{r,C}(\varphi)\ge-K\ell^5C^{-1/2}$, which exceeds $e(r)$ if $C\ge K'\ell^{10}/e(r)^2$.
+\end{proof}
+
+\subsection{All fields}
+\begin{proof}[Proof of Theorem~\ref{thm:finite}\textup{(b)}]
+Let $E_{r,C}(\varphi_C)\le\min E_{r,C}+o(1)$. Then $\E\varphi_C^4\le K$ and $C\,\E(L\varphi_C)^2\le K$. Let $\chi$ be a smooth radial cut-off equal to $1$ near the circles, $u=\chi(D)\varphi_C$ and $h=\varphi_C-u$. Then $\E h^2\to0$, $\E(Lu)^2\to0$, and $u$ is band limited with bounded $\E u^2$, so its laws are tight in $C^\infty_{\mathrm{loc}}$. Any limit $u_\infty$ is stationary with $Lu_\infty=0$, and since $f$ is bounded below, $E_r(u_\infty)\le\liminf\E f(\varphi_C)\le\liminf E_{r,C}(\varphi_C)\le e(r)$. By Theorem~\ref{thm:main}, $E_r(u_\infty)\ge e(r)$. Hence $\min E_{r,C}\to e(r)$, and $u_\infty$ is a minimizer of $E_r$, carried by the compact set of dodecagonal quasicrystals of amplitude $t(r)$. Since $\E h^2\to0$, this gives the claim.
+\end{proof}
+
+\subsection{Bounded fields and the transition}
+\begin{theorem}\label{thm:bounded}
+Given $M\ge1$ there are $C_0$ and $K_M$ such that for $C\ge C_0$, $r\in[352/3525,16/141]$, $t=t(r)$ and every field with $\abs\varphi\le M$ and $E_{r,C}(\varphi)\le e(r)+1$,
+\[
+E_{r,C}(\varphi)\ge e(r)+t^3\Sigma_t[u/t]+\frac C2\bigl(\E(Lu)^2+\E(Lh)^2\bigr)-\frac{K_M}C,
+\]
+where $u=\chi(D)\varphi$, $h=\varphi-u$, and $\chi$ is a radial cut-off supported in $A_1\cup A_q$ and equal to $1$ near the circles. In particular near minimizers, $E_{r,C}(\varphi)\le\min E_{r,C}+K'/C$, satisfy $t^3\Sigma_t[u/t]\le K/C$, $\E(Lu)^2\le K/C^2$ and $\E h^2\le K/C^2$.
+\end{theorem}
+
+\begin{proof}
+The energy bound gives $C\,\E(L\varphi)^2\le K$, and $\abs u\le KM$, $\E h^2\le K\,\E(Lh)^2$. Since $0\le\chi\le1$, $\E(L\varphi)^2\ge\E(Lu)^2+\E(Lh)^2$ and $\E\varphi^2\ge\E u^2+\E h^2$. Pointwise
+\[
+(u+h)^4-(u+h)^3\ge u^4-u^3+(4u^3-3u^2)h-\tfrac38h^2,
+\]
+because the difference of the two sides equals $h^2(6u^2+4uh+h^2-3u-h+\frac38)$ and the bracket is nonnegative. With $g=4u^3-3u^2$,
+\[
+E_{r,C}(\varphi)\ge E_{r,C}(u)+C\,\E(Lh)^2+\bigl(r-\tfrac38\bigr)\E h^2+\E[gh].
+\]
+On the spectrum of $h$ the weight $W$ is bounded below, so the last three terms are at least $\frac C2\E(Lh)^2-K/C$. By \eqref{eq:EPt} and Theorem~\ref{thm:cont}(b), $E_{r,C}(u)\ge e(r)+t^3\Sigma_t[u/t]+C\,\E(Lu)^2-K\sqrt{\E(Lu)^2}$. Finally $K\sqrt{\E(Lu)^2}\le\frac C2\E(Lu)^2+K^2/(2C)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:finite}\textup{(c)} and \textup{(d)}]
+Part (c) is Proposition~\ref{prop:upper} and Theorem~\ref{thm:bounded}.
+
+(d) Put $r_0=16/141$ and $t_0=4/141$. First, $E_{r_0,C}(\varphi)\ge-K\,\E\varphi^2/C$. We may assume $E_{r_0,C}(\varphi)\le0$; then $C\,\E(L\varphi)^2\le K\,\E\varphi^2$, and in the proof of Theorem~\ref{thm:bounded} $\E g^2\le K\,\E\varphi^2$ and $\norm u_6^3+\norm u_4^2\le K\norm u_2$. The same steps with $e(r_0)=0$ and $\Sigma_{t_0}\ge0$ give the bound. Hence for $r>r_0+K/C$, $E_{r,C}(\varphi)\ge(r-r_0-K/C)\,\E\varphi^2\ge0$, with equality only for $\varphi=0$. This is the upper bound for $r_c$. Since $e$ is concave in $r$ with $de/dr=24t^2$, we have $e(r)\le24t_0^2(r-r_0)$, and $a_1=e_1(t_0)/(24t_0^2)$. Proposition~\ref{prop:upper}, together with the monotonicity of $E_{r,C}$ in $r$, gives $\inf E_{r,C}<0$ for $r<r_0+a_1/C-K/C^2$. Finally let $r_0-1/1000\le r\le r_0+a_1/(2C)$ and $E_{r,C}(\varphi)\le\inf E_{r,C}+e_1(t_0)/(10C)$, and put $\delta=r_0-r$. Then $E_{r,C}(\varphi)\ge-(\delta+K/C)\,\E\varphi^2$. If $\delta\ge0$, Proposition~\ref{prop:upper} and $e_1(t(r))\ge e_1(t_0)$ give $E_{r,C}(\varphi)\le-24t_0^2\delta-e_1(t_0)/(2C)$, so $\E\varphi^2\ge\min\{24t_0^2,\,e_1(t_0)/(2K)\}$. If $\delta<0$, then $e(r)\le e_1(t_0)/(2C)$ and $e_1(t(r))\ge e_1(t_0)-K/C$, so $E_{r,C}(\varphi)\le-0.3\,e_1(t_0)/C$, while $E_{r,C}(\varphi)\ge E_{r_0,C}(\varphi)\ge-K\,\E\varphi^2/C$.
+\end{proof}
+
+\subsection{Fields close to one star}
+For fields whose wave vectors near the circles are close to a single star the second order term is exact. Such fields include fine periodic approximants of the quasicrystal, long wavelength phonon and phason distortions, and defects whose wave vectors stay close to $D$. Let $\eta_1=1/100$ and let $\mathcal W_M$ consist of the fields with $\abs\varphi\le M$ whose spectrum lies in $\bigcup_{d\in D}B(d,\eta_1)\cup\{\abs{\abs k-1},\abs{\abs k-q}\ge2\eta_1\}$. Write $u=t\sum_{d\in D}a_d(x)e^{id\cdot x}$ for the part of $\varphi$ with spectrum in $\bigcup B(d,\eta_1)$, where each $a_d$ has spectrum in $B(0,\eta_1)$ and $a_{-d}=\conj{a_d}$. Let $p(a)$ be the vector of all differences of components of $v_s(a)$, $s\in\Lat$, in the proof of Theorem~\ref{thm:star} (at $s=0$ these include $\abs{a_d}^2-1$). Thus $p(a)=0$ exactly if $a_d=e^{i\lambda(d)}$.
+
+\begin{theorem}\label{thm:onestar2}
+Let $r\in[10/141,r_1]$ with $r_1<16/141$, and $C$ large. Then
+\[
+\inf_{\mathcal W_M}E_{r,C}=e(r)-\frac{e_1(t(r))}C+O(C^{-2}),
+\]
+and if $\varphi\in\mathcal W_M$ has $E_{r,C}(\varphi)\le\inf_{\mathcal W_M}E_{r,C}+K'/C^2$, then $\E\abs{p(a)}^2\le K/C^2$ and $\E(Lu)^2\le K/C^3$.
+\end{theorem}
+
+We need two facts about $\Lat$, checked by \prog{verify\_finite\_penalty}: a nonzero sum of at most six elements of $D$ has modulus at least $2-\sqrt3$; and a sum of at most three elements of $D$ that is not in $D$ is at distance at least $0.03$ from both circles. For $d\in D$ and a function $b$ let $N_d b=(\abs{d-i\nabla}^2-\abs d^2)\,b$, and similarly $N_s$ for $s\in\Lat$. Let $X=\E\abs{p(a)}^2+\E(Lu)^2$.
+
+\begin{lemma}\label{lem:rigidity}
+For every monomial $\chi$ of degree at most $3$ in the $a_d$ with total frequency $s$, $\E\abs{N_s\chi}^2\le KX$.
+\end{lemma}
+
+\begin{proof}
+Since $\abs{L(d+\kappa)}\ge c\,\Abs{\abs{d+\kappa}^2-\abs d^2}$ for $\abs\kappa\le\eta_1$, we have $\E\abs{N_da_d}^2\le K\,\E(Lu)^2$. The function $p(a)$ is band limited, so $\E\abs{\nabla p}^2+\E\abs{\Delta p}^2\le K\,\E\abs p^2$. Let $\Omega_0=\{\abs{p(a(x))}<\eps_0\}$ with $\eps_0$ small; there $\abs{a_d}\ge1/2$, and we put $J_d=\operatorname{Im}(\conj{a_d}\nabla a_d)/\abs{a_d}^2$. Let $n(d)\in\Z^4$ be the coordinates of $d$ in the basis $b_1,\dots,b_4=1,\zeta,\zeta^2,\zeta^3$. The set $p=0$ is the orbit of dimension $4$, and $p$ vanishes there transversally, because the relations in $p$ generate the whole lattice of relations among the $d$. So the functions $\arg a_d-\sum_jn_j(d)\arg a_{b_j}$ are smooth combinations of the components of $p$ near the orbit, and therefore $\abs{J_d-\sum_jn_j(d)J_{b_j}}\le K(\abs p+\abs{\nabla p})$ on $\Omega_0$. Next,
+\[
+\operatorname{Re}(\conj{a_d}N_da_d)=\abs{a_d}^2\bigl(\abs{d+J_d}^2-\abs d^2\bigr)+\abs{\nabla\abs{a_d}}^2-\tfrac12\Delta\abs{a_d}^2,
+\]
+so $\Abs{\abs{d+J_d}^2-\abs d^2}\le K(\abs{N_da_d}+\abs p+\abs{\nabla p}+\abs{\Delta p})$. Let $\Gamma_{ij}=(b_i+J_{b_i})\cdot(b_j+J_{b_j})$ and $\Gamma^0_{ij}=b_i\cdot b_j$. The two estimates give a bound of the same form for $n(d)^{\mathsf T}(\Gamma-\Gamma^0)n(d)$. The matrices $n(d)n(d)^{\mathsf T}$, $d\in D$, span all symmetric $4\times4$ matrices (checked by \prog{verify\_finite\_penalty}), so $\abs{\Gamma-\Gamma^0}\le K\sum_d(\abs{N_da_d}+\abs p+\abs{\nabla p}+\abs{\Delta p})$. Finally, for $s=d_1+d_2$,
+\[
+N_s(a_{d_1}a_{d_2})=(N_{d_1}a_{d_1})a_{d_2}+a_{d_1}N_{d_2}a_{d_2}+2\bigl[(d_1-i\nabla)a_{d_1}\cdot(d_2-i\nabla)a_{d_2}-d_1\cdot d_2\,a_{d_1}a_{d_2}\bigr],
+\]
+and similarly for three factors. On $\Omega_0$, $(d-i\nabla)a_d=a_d\bigl(d+J_d-i\nabla\abs{a_d}/\abs{a_d}\bigr)$, so the bracket is $a_{d_1}a_{d_2}\bigl[n(d_1)^{\mathsf T}(\Gamma-\Gamma^0)n(d_2)\bigr]+O(\abs p+\abs{\nabla p})$. This gives the bound on $\Omega_0$. Outside $\Omega_0$ everything is bounded and $\PP(\Omega_0^c)\le\E\abs p^2/\eps_0^2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:onestar2}]
+The trial field of Proposition~\ref{prop:upper} lies in $\mathcal W_M$, which gives the upper bound. Let $\varphi\in\mathcal W_M$ with $E_{r,C}(\varphi)\le e(r)$ and $h=\varphi-u$. Sums of four elements of $D$ other than $0$ exceed the bandwidth $4\eta_1$, so $\E u^4$ is the mean of the single-star polynomial at $a(x)$, and likewise for $\E u^2$, $\E u^3$. Hence $E_r(u)=e(r)+t^3\E P_t(a(x))$. Since $t>4/141$ is bounded away from $4/141$, $P_t\ge\nu P_{5/141}\ge c\abs{p(a)}^2$ by the certificate. As in Theorem~\ref{thm:bounded},
+\[
+E_{r,C}(\varphi)\ge E_{r,C}(u)-\frac{S}C-\frac K{C^2},\qquad S=\tfrac14\E\bigl[g_Q\,W(-i\nabla)^{-1}g_Q\bigr],
+\]
+where $g_Q$ is the part of $g=4u^3-3u^2$ with spectrum in $Q=\{\abs{\abs k-1},\abs{\abs k-q}\ge2\eta_1\}$. Now $g=\sum_sg_s(a)e^{is\cdot x}$, where the $s$ are sums of at most three elements of $D$, and the spectra of different terms are disjoint. For $s\in D$, $\abs{N_s(\kappa)}$ is bounded below where $s+\kappa\in Q$, so these terms contribute at most $KX$ by Lemma~\ref{lem:rigidity}. For $s\notin D$, $\abs{W(s+\kappa)-W(s)}\le K\abs{N_s(\kappa)}$, so the term contributes at most $\E\abs{g_s(a)}^2/(4W(s))+KX^{1/2}$. The function $S_0(a)=\sum_{s\notin D}\abs{g_s(a)}^2/(4W(s))$ equals $e_1=e_1(t(r))$ on the orbit, so $S_0(a)\le e_1+K\abs{p(a)}$. Hence $S\le e_1+KX^{1/2}$, and altogether
+\[
+E_{r,C}(\varphi)\ge e(r)+c\,\E\abs p^2+C\,\E(Lu)^2-\frac{e_1+KX^{1/2}}C-\frac K{C^2}\ge e(r)-\frac{e_1}C+\frac c2X-\frac{K'}{C^2}
+\]
+for large $C$. This gives the lower bound, then $X\le K/C^2$ for near minimizers, and then $C\,\E(Lu)^2\le KX^{1/2}/C+K/C^2\le K/C^2$.
+\end{proof}
+
+\subsection{The second variation}
+\begin{theorem}\label{thm:hessian}
+Let $r\in[352/3525,16/141]$, $U=t(r)\Psi_{\theta,\lambda}$ and $C$ large. For every real field $v$, jointly stationary with $U$, with $\E v^4$ and $\E(Lv)^2$ finite,
+\[
+\E\bigl[2C(Lv)^2+f''(U)\,v^2\bigr]\ge\frac C4\,\E(Lv)^2-\frac KC\,\E v^2 .
+\]
+\end{theorem}
+
+\begin{proof}
+Let $v_n=\chi(D)v$ and $v_f=v-v_n$. The function $\eps\mapsto\Sigma_t[(U+\eps v_n)/t]$ is nonnegative and vanishes at $\eps=0$ by Theorem~\ref{thm:cont}, so its second derivative there is nonnegative. Since $(-\Delta-\rho^2)U_\rho=0$, the second derivative of $R_t$ is bounded by $K\sqrt{\E(Lv_n)^2\,\E v_n^2}$. By \eqref{eq:EPt} this gives $\E[f''(U)v_n^2]\ge-K\sqrt{\E(Lv_n)^2\E v_n^2}$. On the spectrum of $v_f$ we have $\E(Lv_f)^2\ge c\,\E v_f^2$, so the remaining terms are absorbed.
+\end{proof}
+
+\section{Computer verification}\label{sec:computer}
+
+The repository accompanying this paper contains in \prog{anc/} the certificates, the verification programs and their reference output. The programs need Python~3 and \prog{python-flint} (the Python interface to FLINT and Arb), and run in under $20$ seconds in total on one core.
+\begin{itemize}
+\item \prog{verify\_star\_interaction}: conditions (C1)--(C3) of Proposition~\ref{prop:principle} for the certificate of Section~\ref{sec:cert}, with exact zero tests in towers of square roots over $\Q$.
+\item \prog{verify\_single\_star}: the identity, semidefiniteness, kernels and lattice computation of Theorem~\ref{thm:star}, in rational arithmetic.
+\item \prog{verify\_constants}: the inequality $-e>\delta^2/(2\kappa)$ of Section~\ref{sec:main}, the example with ratio $3/2$, and Remark~\ref{rem:hessian}.
+\item \prog{verify\_continuous}: conditions (I1)--(I4) and (P1)--(P4) of Section~\ref{sec:cont}; identities and endpoint data exactly in $\Q(\sqrt3)$, positivity on intervals by Arb after dividing out the double zeros exactly.
+\item \prog{verify\_finite\_penalty}: the rank and gap statements, Lemma~\ref{lem:planes}, and $e_1$.
+\end{itemize}
+The script \prog{replay.py} runs these and compares their output with the reference output. The script \prog{test\_rejection.py} changes numbers in the certificates and checks that the changed certificates are rejected. The directory \prog{generators/} contains the semidefinite programming searches that produced the certificates; they are not part of any proof.
+
+\section{Open problems}
+
+\begin{enumerate}
+\item For large finite $C$, is the ground state a quasiperiodic function close to a dodecagonal quasicrystal, with the same symmetry? Even the existence of such a stationary point is open; small divisors appear as for the quasipatterns of the Swift--Hohenberg equation \cite{IR,BIS}.
+\item What are the ground states in the sharp limit for $r<10/141$?
+\item What is the best constant in Theorem~\ref{thm:between}? It lies in $[17/20,3/2]$.
+\item In three dimensions, are there two-wavelength models with icosahedral ground states \cite{SAKR}? Triangles of wave vectors on two spheres can rotate about an edge, so there is no decomposition into stars.
+\end{enumerate}
+
+\begin{thebibliography}{99}
+\bibitem{AM} S.~Alexander and J.~McTague, \emph{Should all crystals be bcc? Landau theory of solidification and crystal nucleation}, Phys. Rev. Lett. \textbf{41} (1978), 702--705.
+\bibitem{BDL} K.~Barkan, H.~Diamant and R.~Lifshitz, \emph{Stability of quasicrystals composed of soft isotropic particles}, Phys. Rev. B \textbf{83} (2011), 172201.
+\bibitem{BIS} B.~Braaksma, G.~Iooss and L.~Stolovitch, \emph{Proof of quasipatterns for the Swift--Hohenberg equation}, Comm. Math. Phys. \textbf{353} (2017), 37--67.
+\bibitem{Brazovskii} S.~A. Brazovskii, \emph{Phase transition of an isotropic system to a nonuniform state}, Sov. Phys. JETP \textbf{41} (1975), 85--89.
+\bibitem{Elder} K.~R. Elder, M.~Katakowski, M.~Haataja and M.~Grant, \emph{Modeling elasticity in crystal growth}, Phys. Rev. Lett. \textbf{88} (2002), 245701.
+\bibitem{Hayashida} K.~Hayashida, T.~Dotera, A.~Takano and Y.~Matsushita, \emph{Polymeric quasicrystal: mesoscopic quasicrystalline tiling in ABC star polymers}, Phys. Rev. Lett. \textbf{98} (2007), 195502.
+\bibitem{Hormander} L.~H\"ormander, \emph{The analysis of linear partial differential operators I}, Classics in Mathematics, Springer, Berlin, 2003.
+\bibitem{IR} G.~Iooss and A.~M. Rucklidge, \emph{On the existence of quasipattern solutions of the Swift--Hohenberg equation}, J. Nonlinear Sci. \textbf{20} (2010), 361--394.
+\bibitem{JTZS} K.~Jiang, J.~Tong, P.~Zhang and A.-C. Shi, \emph{Stability of two-dimensional soft quasicrystals in systems with two length scales}, Phys. Rev. E \textbf{92} (2015), 042159.
+\bibitem{Arb} F.~Johansson, \emph{Arb: efficient arbitrary-precision midpoint-radius interval arithmetic}, IEEE Trans. Comput. \textbf{66} (2017), 1281--1292.
+\bibitem{Landau} L.~D. Landau, \emph{On the theory of phase transitions}, in Collected Papers of L.~D. Landau, Pergamon, Oxford, 1965, pp.~193--216.
+\bibitem{LP} R.~Lifshitz and D.~M. Petrich, \emph{Theoretical model for Faraday waves with multiple-frequency forcing}, Phys. Rev. Lett. \textbf{79} (1997), 1261--1264.
+\bibitem{MCL} G.~Martine-La Boissoni\`ere, R.~Choksi and J.-P. Lessard, \emph{Microscopic patterns in the 2D phase-field-crystal model}, Nonlinearity \textbf{35} (2022), 1500--1520.
+\bibitem{MT} N.~D. Mermin and S.~M. Troian, \emph{Mean-field theory of quasicrystalline order}, Phys. Rev. Lett. \textbf{54} (1985), 1524--1527.
+\bibitem{Miekisz} J.~Mi\c{e}kisz, \emph{Stable quasicrystalline ground states}, J. Stat. Phys. \textbf{88} (1997), 691--711.
+\bibitem{Radin} C.~Radin, \emph{Crystals and quasicrystals: a continuum model}, Comm. Math. Phys. \textbf{105} (1986), 385--390.
+\bibitem{SBL} S.~Savitz, M.~Babadi and R.~Lifshitz, \emph{Multiple-scale structures: from Faraday waves to soft-matter quasicrystals}, IUCrJ \textbf{5} (2018), 247--268.
+\bibitem{SBGC} D.~Shechtman, I.~Blech, D.~Gratias and J.~W. Cahn, \emph{Metallic phase with long-range orientational order and no translational symmetry}, Phys. Rev. Lett. \textbf{53} (1984), 1951--1953.
+\bibitem{SCN} D.~Shirokoff, R.~Choksi and J.-C. Nave, \emph{Sufficient conditions for global minimality of metastable states in a class of non-convex functionals: a simple approach via quadratic lower bounds}, J. Nonlinear Sci. \textbf{25} (2015), 539--582.
+\bibitem{Su} M.~Su, \emph{Pure-kernel Lean 4 and zero-float exact rational sum-of-squares certificates for canonical pattern-forming and soliton lattice models}, preprint, 23 December 2026, \href{https://doi.org/10.5281/zenodo.25582169}{doi:10.5281/zenodo.25582169}.
+\bibitem{SAKR} P.~Subramanian, A.~J. Archer, E.~Knobloch and A.~M. Rucklidge, \emph{Three-dimensional icosahedral phase field quasicrystal}, Phys. Rev. Lett. \textbf{117} (2016), 075501.
+\bibitem{Talapin} D.~V. Talapin, E.~V. Shevchenko, M.~I. Bodnarchuk, X.~Ye, J.~Chen and C.~B. Murray, \emph{Quasicrystalline order in self-assembled binary nanoparticle superlattices}, Nature \textbf{461} (2009), 964--967.
+\bibitem{WSJ} X.~Wang, A.-C. Shi and K.~Jiang, \emph{Stability of quasicrystals in systems with two length scales}, preprint, arXiv:2612.30336, 2026.
+\bibitem{Zeng} X.~Zeng, G.~Ungar, Y.~Liu, V.~Percec, A.~E. Dulcey and J.~K. Hobbs, \emph{Supramolecular dendritic liquid quasicrystals}, Nature \textbf{428} (2004), 157--160.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,8 @@
+kappa = 17/20
+parameters: eSS = 1087383/5000000, eLL = 14342789/100000000, eSL = 6867393/25000000, g1 = -9011617/50000000, g2 = -10026797/50000000, g = -3388467/20000000, a1 = 167236169/100000000
+(C3a) listed quadruples: 58, modified matrix entries: 242
+(C3b) quadruples with a same-star pair: 396 checked, 20 frequencies
+(C2)  diagonal corrections: 28 checked
+(C1)  frequencies with modified entries: 128 matrices positive definite
+(C1)  general frequencies: positive definite at the endpoints of all four intervals
+ACCEPTED: the inequality between stars holds with kappa = 17/20

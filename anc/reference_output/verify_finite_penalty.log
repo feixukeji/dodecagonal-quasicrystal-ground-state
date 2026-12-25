@@ -1,0 +1,12 @@
+1. rank of {n(d) n(d)^T}: 10
+2. planes spanned by vectors of D: 16 with three pairs, 18 with two
+3. non-zero sums of <= 6 vectors have modulus >= 2 - sqrt3; sums of <= 3 vectors outside D have |s|^2 outside [0.94, 1.07] and [3.61, 3.86]
+4. e1(t) = c4 t^4 + c5 t^5 + c6 t^6 with
+   c4 = (51702) + (-29544) sqrt3  ~ 530.290941
+   c5 = (-1905792) + (1089024) sqrt3  ~ -19547.101338
+   c6 = (15647731879781709281/740459312450) + (-4470780537080488366/370229656225) sqrt3  ~ 216748.979527
+   e1(4/141) ~ 9.728243e-05
+   e1(5/141) ~ 1.734474e-04
+   e1 is increasing for all t > 0 (negative discriminant)
+   a1 = e1(4/141) / (24 (4/141)^2) ~ 0.00503665
+ACCEPTED
