@@ -1,6 +1,6 @@
 # Dodecagonal quasicrystals are exact ground states of a two-wavelength Landau theory
 
-Xulei Sun, Yale University
+Xulei Sun (Yale University) and Ruiyang Hu (Shanghai Jiao Tong University)
 
 **Setting.** The Lifshitz-Petrich free energy of a real field on the plane has two preferred wavenumbers, 1 and q = 2 cos(pi/12). After rescaling it reads E_{r,C}(phi) = mean of [ C (L phi)^2 + r phi^2 - phi^3 + phi^4 ], with L = (Delta + 1)(Delta + q^2). The minimization runs over all stationary fields: periodic, quasiperiodic, almost periodic or random.
 
@@ -10,7 +10,7 @@ Xulei Sun, Yale University
 - Large finite penalty C (Theorem 1.2): no periodic field with periods up to a constant times C^(1/10) is a ground state; ground states approach dodecagonal quasicrystals locally as C grows; the energy and the transition point are estimated to order 1/C.
 - One wavelength (Theorem 1.4): the complete phase diagram (uniform, hexagonal, striped).
 
-The paper is [main.pdf](main.pdf) (source [main.tex](main.tex)). Table 1 of the paper records which statement rests on a written proof only and which also uses a computer verification.
+The paper is [main.pdf](main.pdf) (source [main.tex](main.tex)). Table 1 of the paper records which written proofs use a computer verification. All numbered statements are also proved in Lean 4, see [anc/lean/](anc/lean/README.md).
 
 ## Layout
 
@@ -18,15 +18,16 @@ The paper is [main.pdf](main.pdf) (source [main.tex](main.tex)). Table 1 of the 
 | --- | --- |
 | `main.tex`, `main.pdf`, `figures/` | The paper |
 | `anc/certificates/` | The certificates (exact rational or Q(sqrt 3) data) |
+| `anc/lean/` | The Lean 4 formalization of all numbered statements |
 | `anc/verify_*.py`, `anc/sqrt_tower.py` | The verification programs |
 | `anc/reference_output/` | Their output |
 | `anc/replay.py`, `anc/test_rejection.py` | Run all checks; negative tests |
 | `anc/check_continuous_formula.py` | Floating-point sanity check, not part of any proof |
 | `anc/generators/` | Semidefinite programming searches that produced the certificates, not part of any proof |
 
-## Verification
+## Verification programs
 
-Python 3 with [`python-flint`](https://pypi.org/project/python-flint/) is all that the proofs need (reference run: Python 3.11.11, python-flint 0.9.0).
+Python 3 with [`python-flint`](https://pypi.org/project/python-flint/) is all that the written proofs need (reference run: Python 3.11.11, python-flint 0.9.0).
 
 ```sh
 cd anc
@@ -71,9 +72,25 @@ python3 generate_continuous.py 4 17 17 continuous.json 30
 python3 ../verify_continuous.py continuous.json
 ```
 
+## Lean
+
+```sh
+cd anc/lean
+lake exe cache get
+lake build
+lake env lean Audit.lean
+```
+
+This needs the Lean toolchain manager (elan) and network access for the Mathlib cache. With the prebuilt Mathlib cache the build took 20 minutes on three cores. The project has no `sorry` and does not use `native_decide`; its theorems depend only on the axioms `propext`, `Classical.choice` and `Quot.sound`. The certificates are part of the Lean source and are checked by the kernel, independently of the Python programs. [anc/lean/README.md](anc/lean/README.md) gives the Lean name of every numbered statement and lists the differences from the paper.
+
+## Changes in version 2
+
+- Added the Lean formalization (`anc/lean/`) and Section 10.2 of the paper, which describes it.
+- Ruiyang Hu joined as an author. Theorems and written proofs are unchanged.
+
 ## License
 
-Copyright 2026 Xulei Sun.
+Copyright 2026 Xulei Sun and Ruiyang Hu.
 
 - The code and data under `anc/` are licensed under the [Apache License 2.0](LICENSE).
 - The paper (`main.tex`, `main.pdf`, `figures/`) is licensed under [CC BY 4.0](LICENSE-paper.md).

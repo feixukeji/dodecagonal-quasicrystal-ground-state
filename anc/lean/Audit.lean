@@ -1,0 +1,69 @@
+import Dodecagonal
+
+/-! Axioms behind the theorems listed in `README.md`. -/
+
+open Dodecagonal
+
+#print axioms Dodecagonal.theorem_1_1_a
+#print axioms Dodecagonal.theorem_1_1_b
+#print axioms Dodecagonal.theorem_1_1_c
+#print axioms Dodecagonal.theorem_1_1_a_ergodic
+#print axioms Dodecagonal.theorem_1_1_b_ergodic
+#print axioms Dodecagonal.theorem_1_1_existence
+#print axioms Dodecagonal.exists_ground_state
+#print axioms Dodecagonal.theorem_1_2_a
+#print axioms Dodecagonal.theorem_1_2_a_periodic
+#print axioms Dodecagonal.theorem_1_2_b_energy
+#print axioms Dodecagonal.theorem_1_2_b
+#print axioms Dodecagonal.theorem_1_2_c_upper
+#print axioms Dodecagonal.theorem_1_2_c_lower
+#print axioms Dodecagonal.e1_pos
+#print axioms Dodecagonal.theorem_1_2_d
+#print axioms Dodecagonal.theorem_1_2_d_above
+#print axioms Dodecagonal.theorem_1_2_d_jump
+#print axioms Dodecagonal.a1_approx
+#print axioms Dodecagonal.corollary_1_3_periodic
+#print axioms Dodecagonal.corollary_1_3_limit
+#print axioms Dodecagonal.theorem_1_4_zero
+#print axioms Dodecagonal.theorem_1_4_fifteenth
+#print axioms Dodecagonal.theorem_1_4_hexagons
+#print axioms Dodecagonal.theorem_1_4_coexistence
+#print axioms Dodecagonal.theorem_1_4_stripes
+#print axioms Dodecagonal.theorem_1_4_hex_attained
+#print axioms Dodecagonal.theorem_1_4_stripe_attained
+#print axioms Dodecagonal.lemma_2_1
+#print axioms Dodecagonal.lemma_3_1
+#print axioms Dodecagonal.lemma_3_2_a
+#print axioms Dodecagonal.lemma_3_2_b
+#print axioms Dodecagonal.lemma_3_2_c
+#print axioms Dodecagonal.theorem_4_1
+#print axioms Dodecagonal.between_stars
+#print axioms Dodecagonal.proposition_4_2
+#print axioms Dodecagonal.Kappa.proposition_4_3
+#print axioms Dodecagonal.Kappa.proposition_4_3_upper
+#print axioms Dodecagonal.Kappa.proposition_4_3_ergodic
+#print axioms Dodecagonal.theorem_5_1
+#print axioms Dodecagonal.corollary_5_2
+#print axioms Dodecagonal.OneStar.remark_5_3
+#print axioms Dodecagonal.OneStar.remark_5_3_kernel
+#print axioms Dodecagonal.proposition_6_1
+#print axioms Dodecagonal.lemma_7_1
+#print axioms Dodecagonal.theorem_8_1
+#print axioms Dodecagonal.P81.cond_t
+#print axioms Dodecagonal.theorem_8_1_c
+#print axioms Dodecagonal.theorem_8_1_lower
+#print axioms Dodecagonal.lemma_8_2
+#print axioms Dodecagonal.lemma_8_2_triples
+#print axioms Dodecagonal.lemma_8_3
+#print axioms Dodecagonal.lemma_9_2
+#print axioms Dodecagonal.lemma_9_2_count
+#print axioms Dodecagonal.proposition_9_3
+#print axioms Dodecagonal.theorem_9_4
+#print axioms Dodecagonal.theorem_9_5
+#print axioms Dodecagonal.lemma_9_6
+#print axioms Dodecagonal.theorem_9_7
+#print axioms Dodecagonal.theorem_9_7'
+#print axioms Dodecagonal.Emin_le
+#print axioms Dodecagonal.existsUnique_spectral
+#print axioms Dodecagonal.qcField_vadd
+#print axioms Dodecagonal.exists_bdd

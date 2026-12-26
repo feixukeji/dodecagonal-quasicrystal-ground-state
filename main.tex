@@ -11,7 +11,7 @@
 \usepackage{microtype}
 \usepackage{needspace}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Dodecagonal quasicrystals are exact ground states of a two-wavelength Landau theory},pdfauthor={Xulei Sun}}
+\hypersetup{pdftitle={Dodecagonal quasicrystals are exact ground states of a two-wavelength Landau theory},pdfauthor={Xulei Sun, Ruiyang Hu}}
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
@@ -45,12 +45,15 @@
 \author{Xulei Sun}
 \address{Yale University}
 \email{xulei.sun@yale.edu}
+\author{Ruiyang Hu}
+\address{Shanghai Jiao Tong University}
+\email{huruiyang@sjtu.edu.cn}
 \date{December 2026}
 
 \begin{document}
 
 \begin{abstract}
-Lifshitz and Petrich introduced a Landau free energy with two preferred wavenumbers, $1$ and $q=2\cos(\pi/12)$, as a minimal model of quasiperiodic order. We study its ground states among all translation invariant fields, periodic, quasiperiodic or random. In the limit of sharp wavelength selection, where the Fourier transform of the order parameter is supported on the circles $\abs{k}=1$ and $\abs{k}=q$, we prove that for $-128/1269<\eps/\alpha^2\le-80/1269$ the ground states are exactly the dodecagonal quasicrystals, with their rotations, translations and phason shifts. At $\eps/\alpha^2=-128/1269$ they coexist with the uniform state, and below this value the uniform state is the only ground state. When wavenumbers off the two circles carry a large finite penalty $C$, no periodic field with periods up to a constant times $C^{1/10}$ is a ground state, and ground states approach dodecagonal quasicrystals locally as $C\to\infty$. We also determine the complete phase diagram of the model with one wavenumber: uniform, hexagonal and striped states. The proofs combine an inequality between different sets of resonant wave vectors with sum-of-squares certificates, which are verified in exact and interval arithmetic by programs distributed with the paper.
+Lifshitz and Petrich introduced a Landau free energy with two preferred wavenumbers, $1$ and $q=2\cos(\pi/12)$, as a minimal model of quasiperiodic order. We study its ground states among all translation invariant fields, periodic, quasiperiodic or random. In the limit of sharp wavelength selection, where the Fourier transform of the order parameter is supported on the circles $\abs{k}=1$ and $\abs{k}=q$, we prove that for $-128/1269<\eps/\alpha^2\le-80/1269$ the ground states are exactly the dodecagonal quasicrystals, with their rotations, translations and phason shifts. At $\eps/\alpha^2=-128/1269$ they coexist with the uniform state, and below this value the uniform state is the only ground state. When wavenumbers off the two circles carry a large finite penalty $C$, no periodic field with periods up to a constant times $C^{1/10}$ is a ground state, and ground states approach dodecagonal quasicrystals locally as $C\to\infty$. We also determine the complete phase diagram of the model with one wavenumber: uniform, hexagonal and striped states. The proofs combine an inequality between different sets of resonant wave vectors with sum-of-squares certificates, which are verified in exact and interval arithmetic by programs distributed with the paper. The numbered statements are also proved in Lean~4, with all certificates checked by its kernel.
 \end{abstract}
 
 \maketitle
@@ -202,9 +205,11 @@ Theorems~\ref{thm:onestar2} and~\ref{thm:hessian} & single-star and continuous c
 Theorem~\ref{thm:one} & none & \\
 \bottomrule
 \end{tabular}
-\caption{Computer verified ingredients. All other steps are written proofs.}
+\caption{Computer verified ingredients of the written proofs. All other steps are carried out in the text.}
 \label{tab:computer}
 \end{table}
+
+Independently of these programs, all numbered statements of the paper are proved in Lean~4 \cite{Lean} with the library Mathlib \cite{Mathlib}. The certificates are part of the Lean source and are checked by the Lean kernel. Section~\ref{sec:lean} describes the formalization.
 
 \section{Fields, stars and rigidity}\label{sec:fields}
 
@@ -804,6 +809,7 @@ Let $v_n=\chi(D)v$ and $v_f=v-v_n$. The function $\eps\mapsto\Sigma_t[(U+\eps v_
 
 \section{Computer verification}\label{sec:computer}
 
+\subsection{Programs}
 The repository accompanying this paper contains in \prog{anc/} the certificates, the verification programs and their reference output. The programs need Python~3 and \prog{python-flint} (the Python interface to FLINT and Arb), and run in under $20$ seconds in total on one core.
 \begin{itemize}
 \item \prog{verify\_star\_interaction}: conditions (C1)--(C3) of Proposition~\ref{prop:principle} for the certificate of Section~\ref{sec:cert}, with exact zero tests in towers of square roots over $\Q$.
@@ -813,6 +819,47 @@ The repository accompanying this paper contains in \prog{anc/} the certificates,
 \item \prog{verify\_finite\_penalty}: the rank and gap statements, Lemma~\ref{lem:planes}, and $e_1$.
 \end{itemize}
 The script \prog{replay.py} runs these and compares their output with the reference output. The script \prog{test\_rejection.py} changes numbers in the certificates and checks that the changed certificates are rejected. The directory \prog{generators/} contains the semidefinite programming searches that produced the certificates; they are not part of any proof.
+
+\subsection{Lean}\label{sec:lean}
+The directory \prog{anc/lean/} contains a Lean project (Lean 4.37.0 with Mathlib, 169 modules, about $41{,}000$ lines). It states and proves every numbered theorem, proposition, lemma and corollary of the paper and Remark~\ref{rem:hessian}. Table~\ref{tab:lean} lists the names for the results of the introduction; the file \prog{README.md} of the project continues the list through Section~\ref{sec:finite}.
+
+\begin{table}[ht]
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}ll@{}}
+\toprule
+statement & Lean name\\
+\midrule
+Theorem~\ref{thm:main} & \prog{theorem\_1\_1\_a}, \prog{theorem\_1\_1\_b}, \prog{theorem\_1\_1\_c}\\
+\quad ergodic fields & \prog{theorem\_1\_1\_a\_ergodic}, \prog{theorem\_1\_1\_b\_ergodic}\\
+\quad the fields $t\Psi_{\theta,\lambda}$ & \prog{theorem\_1\_1\_existence}\\
+Theorem~\ref{thm:finite}, existence & \prog{exists\_ground\_state}\\
+Theorem~\ref{thm:finite}\textup{(a)} & \prog{theorem\_1\_2\_a}, \prog{theorem\_1\_2\_a\_periodic}\\
+Theorem~\ref{thm:finite}\textup{(b)} & \prog{theorem\_1\_2\_b\_energy}, \prog{theorem\_1\_2\_b}\\
+Theorem~\ref{thm:finite}\textup{(c)} & \prog{theorem\_1\_2\_c\_upper}, \prog{theorem\_1\_2\_c\_lower}, \prog{e1\_pos}\\
+Theorem~\ref{thm:finite}\textup{(d)} & \prog{theorem\_1\_2\_d}, \prog{theorem\_1\_2\_d\_above}, \prog{theorem\_1\_2\_d\_jump},\\
+ & \prog{a1\_approx}\\
+Corollary~\ref{cor:LP} & \prog{corollary\_1\_3\_periodic}, \prog{corollary\_1\_3\_limit}\\
+Theorem~\ref{thm:one} & \prog{theorem\_1\_4\_zero}, \prog{theorem\_1\_4\_fifteenth}, \prog{theorem\_1\_4\_hexagons},\\
+ & \prog{theorem\_1\_4\_coexistence}, \prog{theorem\_1\_4\_stripes}\\
+\bottomrule
+\end{tabular}
+\caption{Lean names, in the namespace \prog{Dodecagonal}.}
+\label{tab:lean}
+\end{table}
+
+As in Section~\ref{sec:fields}, a field is a function $f\in L^4(\Omega)$ on a probability space with a measurable, measure preserving action of $\R^2=\Cx$. Its spectral measure is defined by its characteristic function $x\mapsto\E[f\cdot f\circ T_x]$, and existence and uniqueness are proved. The condition $L\varphi=0$ says that this measure is carried by $K$, and $\E(L\varphi)^2=\int L(k)^2F(dk)\in[0,\infty]$. The minimum of $E_{r,C}$ is taken over laws on the space of continuous functions, and \prog{Emin\_le} shows that it bounds the energy of every field from below.
+
+Some formal statements are more specific or more general than the printed ones.
+\begin{itemize}
+\item In Theorem~\ref{thm:finite}\textup{(a)} the constant is $K=10^{14}$.
+\item The lower bound for $\E\varphi^2$ in Theorem~\ref{thm:finite}\textup{(d)} holds for all $r\le16/141+a_1/(2C)$.
+\item Theorem~\ref{thm:bounded} is proved for all fields with $\abs\varphi\le M$ and $\E(L\varphi)^2<\infty$, with the error term $(K/C)\,\E\varphi^2$.
+\item Lemma~\ref{lem:hex} is proved for every ergodic field with $(\Delta+1)\varphi=0$, and Lemma~\ref{lem:division} without rotation invariance of $m$.
+\end{itemize}
+Some proofs follow a different route. The certificate for Theorem~\ref{thm:between} uses other, smaller rational weights. The estimate in Theorem~\ref{thm:cont}\textup{(b)} and Lemma~\ref{lem:rigidity} are derived from polynomial identities in place of Lemma~\ref{lem:division} and of the pointwise argument with gradients of the phases; Lemma~\ref{lem:division} is proved separately, by an explicit factorization. Theorem~\ref{thm:finite}\textup{(c), (d)} and Theorem~\ref{thm:hessian} use a version of $\Sigma_t$ with a polynomial cut-off. The \prog{README.md} lists all differences.
+
+The project contains no unproved statement. Its theorems depend only on the axioms \prog{propext}, \prog{Classical.choice} and \prog{Quot.sound}, which \prog{Audit.lean} prints. The finite computations are evaluated by the kernel, without \prog{native\_decide}.
 
 \section{Open problems}
 
@@ -837,8 +884,10 @@ The script \prog{replay.py} runs these and compares their output with the refere
 \bibitem{Landau} L.~D. Landau, \emph{On the theory of phase transitions}, in Collected Papers of L.~D. Landau, Pergamon, Oxford, 1965, pp.~193--216.
 \bibitem{LP} R.~Lifshitz and D.~M. Petrich, \emph{Theoretical model for Faraday waves with multiple-frequency forcing}, Phys. Rev. Lett. \textbf{79} (1997), 1261--1264.
 \bibitem{MCL} G.~Martine-La Boissoni\`ere, R.~Choksi and J.-P. Lessard, \emph{Microscopic patterns in the 2D phase-field-crystal model}, Nonlinearity \textbf{35} (2022), 1500--1520.
+\bibitem{Mathlib} The mathlib Community, \emph{The Lean mathematical library}, Proc. 9th ACM SIGPLAN Int. Conf. on Certified Programs and Proofs (CPP 2020), 367--381.
 \bibitem{MT} N.~D. Mermin and S.~M. Troian, \emph{Mean-field theory of quasicrystalline order}, Phys. Rev. Lett. \textbf{54} (1985), 1524--1527.
 \bibitem{Miekisz} J.~Mi\c{e}kisz, \emph{Stable quasicrystalline ground states}, J. Stat. Phys. \textbf{88} (1997), 691--711.
+\bibitem{Lean} L.~de Moura and S.~Ullrich, \emph{The Lean 4 theorem prover and programming language}, in Automated Deduction -- CADE 28, Lecture Notes in Comput. Sci. \textbf{12699}, Springer, 2021, 625--635.
 \bibitem{Radin} C.~Radin, \emph{Crystals and quasicrystals: a continuum model}, Comm. Math. Phys. \textbf{105} (1986), 385--390.
 \bibitem{SBL} S.~Savitz, M.~Babadi and R.~Lifshitz, \emph{Multiple-scale structures: from Faraday waves to soft-matter quasicrystals}, IUCrJ \textbf{5} (2018), 247--268.
 \bibitem{SBGC} D.~Shechtman, I.~Blech, D.~Gratias and J.~W. Cahn, \emph{Metallic phase with long-range orientational order and no translational symmetry}, Phys. Rev. Lett. \textbf{53} (1984), 1951--1953.
